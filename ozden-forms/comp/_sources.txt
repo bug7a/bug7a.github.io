@@ -11,3 +11,4 @@ select-file.min.js <- comp-m4/select-file.js
 textarea-b.min.js <- comp-m2/textarea-b.js
 tooltip.min.js <- comp-m2/tooltip.js
 waiting.min.js <- comp-m2/waiting.js
+# 2026-11-30: phone-input-b.min.js patched by hand (js-components 554f3b9, PhoneField): its caret timer finds the first "_" again; the old place put a digit typed fast on a slow computer in the middle ("567" became "576").
