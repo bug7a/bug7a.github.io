@@ -13,3 +13,6 @@ Sitemap: https://bug7a.github.io/ozdenui-go/sitemap.xml
 Sitemap: https://bug7a.github.io/ozdenui-ruby/sitemap.xml
 Sitemap: https://bug7a.github.io/javascript-mobile-app-template/sitemap.xml
 Sitemap: https://bug7a.github.io/basic.js-examples/sitemap.xml
+Sitemap: https://bug7a.github.io/ozdenui-jupyter/sitemap.xml
+Sitemap: https://bug7a.github.io/ozdenui-tauri-template/sitemap.xml
+Sitemap: https://bug7a.github.io/ozdenui-skills/sitemap.xml
