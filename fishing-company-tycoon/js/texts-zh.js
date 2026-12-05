@@ -42,6 +42,7 @@ TEXTS["zh"] = {
     pressFacts: [["开发商", "Buğra Özden"], ["平台", "PC（Windows）、Steam"], ["开发状态", "开发中"], ["游戏语言", "英语、土耳其语、德语、简体中文"]],
     pressButton: "下载媒体资料包",
     pressSize: "ZIP · 6.8 MB",
+    pressCoverageTitle: "媒体报道",
     callTitle: "关注港口动态",
     callText: "游戏正在开发中。在 Steam 上加入愿望单，及时获取发售消息，也别忘了到 YouTube 看看新的短视频。",
     youtubeButton: "YouTube 频道",

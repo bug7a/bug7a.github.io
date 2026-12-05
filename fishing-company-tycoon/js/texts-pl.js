@@ -42,6 +42,7 @@ TEXTS["pl"] = {
     pressFacts: [["Deweloper", "Buğra Özden"], ["Platforma", "PC (Windows), Steam"], ["Status", "W produkcji"], ["Języki", "Angielski, turecki, niemiecki, chiński uproszczony"]],
     pressButton: "Pobierz materiały",
     pressSize: "ZIP · 6,8 MB",
+    pressCoverageTitle: "W mediach",
     callTitle: "Śledź życie portu",
     callText: "Gra jest w produkcji. Dodaj ją do listy życzeń na Steam, by dowiedzieć się o premierze, i oglądaj nowe krótkie filmy na YouTube.",
     youtubeButton: "Kanał YouTube",

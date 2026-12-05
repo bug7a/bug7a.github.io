@@ -103,6 +103,7 @@ const TEXTS = {
         pressFacts: [["Developer", "Buğra Özden"], ["Platform", "PC (Windows), Steam"], ["Status", "In development"], ["Languages", "English, Turkish, German, Simplified Chinese"]],
         pressButton: "Download the press kit",
         pressSize: "ZIP · 6.8 MB",
+        pressCoverageTitle: "In the press",
 
         // FINAL CALL
         callTitle: "Follow the harbor",
@@ -180,6 +181,7 @@ const TEXTS = {
         pressFacts: [["Geliştirici", "Buğra Özden"], ["Platform", "PC (Windows), Steam"], ["Durum", "Geliştiriliyor"], ["Diller", "İngilizce, Türkçe, Almanca, Basitleştirilmiş Çince"]],
         pressButton: "Basın kitini indir",
         pressSize: "ZIP · 6,8 MB",
+        pressCoverageTitle: "Basında",
 
         // FINAL CALL
         callTitle: "Limanı takip et",

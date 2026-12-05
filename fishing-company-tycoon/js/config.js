@@ -43,6 +43,15 @@ const CONFIG = {
     shotsPath: "assets/shots/",            // the screenshots (1600 x 900 jpg), names in SCREENSHOTS (js/texts.js)
     pressKitFile: "assets/press-kit.zip",  // logo, icon, key art, background, screenshots, fact-sheet.txt (made 2026-10-20)
 
+    // *** PRESS: published articles and videos about the game, shown under the press kit (newest first)
+    pressCoverage: [
+        { name: "Gamizm", url: "https://gamizm.com/yerli-balikcilik-oyunu-fishing-company-tycoonun-ucretsiz-demosu-cikti" },
+        { name: "Coloured Static Press", url: "https://colouredstaticpress.com/fishing-company-tycoon-bugra-ozden-developer-interview-harbor-to-market/" },
+        { name: "Playnews", url: "https://playnews.gg/en/news/fishing-company-tycoon-shows-its-fishing-to-market-gameplay" },
+        { name: "Oyun Günlüğü", url: "https://www.oyungunlugu.com/oyun-haberleri/fishing-company-tycoon-harbor-to-market-2027de-geliyor" },
+        { name: "Checkpoint Zero", url: "https://www.youtube.com/watch?v=M4r3ECrt_A4" }
+    ],
+
     // *** LANGUAGE:
     defaultLanguage: "en",
     languageStorageKey: "fct_site_lang",

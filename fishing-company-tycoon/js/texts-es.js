@@ -42,6 +42,7 @@ TEXTS["es"] = {
     pressFacts: [["Desarrollador", "Buğra Özden"], ["Plataforma", "PC (Windows), Steam"], ["Estado", "En desarrollo"], ["Idiomas", "Inglés, turco, alemán, chino simplificado"]],
     pressButton: "Descargar kit de prensa",
     pressSize: "ZIP · 6.8 MB",
+    pressCoverageTitle: "En la prensa",
     callTitle: "Sigue las novedades del puerto",
     callText: "El juego está en desarrollo. Agrégalo a tu lista de deseados en Steam para enterarte de su lanzamiento y mira los nuevos videos cortos en YouTube.",
     youtubeButton: "Canal de YouTube",

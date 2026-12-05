@@ -352,6 +352,13 @@ Sections.info = function () {
                     } });
                     Label({ text: T.pressSize, fontSize: 13, textColor: SITE.TEXT_SOFT });
                 endGroup();
+                // IN THE PRESS: the published articles, links in one line that wraps
+                if (CONFIG.pressCoverage && CONFIG.pressCoverage.length) {
+                    const pressLinks = CONFIG.pressCoverage.map(function (item) {
+                        return "<a href='" + item.url + "' target='_blank' rel='noopener' class='site-link' style='color: " + SITE.CREAM + "; text-decoration: none; pointer-events: auto'>" + item.name.split(" ").join("&nbsp;") + "</a>";
+                    });
+                    Label({ text: T.pressCoverageTitle + ": " + pressLinks.join(" · "), fontSize: 13, textColor: SITE.TEXT_SOFT, css: { whiteSpace: "normal", lineHeight: "1.6" } });
+                }
             endGroup();
 
         endGroup();

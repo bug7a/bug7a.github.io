@@ -42,6 +42,7 @@ TEXTS["de"] = {
     pressFacts: [["Entwickler", "Buğra Özden"], ["Plattform", "PC (Windows), Steam"], ["Status", "In Entwicklung"], ["Sprachen", "Englisch, Türkisch, Deutsch, vereinfachtes Chinesisch"]],
     pressButton: "Pressekit laden",
     pressSize: "ZIP · 6,8 MB",
+    pressCoverageTitle: "In der Presse",
     callTitle: "Bleib am Hafen dran",
     callText: "Das Spiel ist in Entwicklung. Setze es auf Steam auf die Wunschliste, um von der Veröffentlichung zu erfahren, und schau dir die neuen Kurzvideos auf YouTube an.",
     youtubeButton: "YouTube-Kanal",

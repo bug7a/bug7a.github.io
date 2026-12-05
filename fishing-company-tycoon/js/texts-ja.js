@@ -42,6 +42,7 @@ TEXTS["ja"] = {
     pressFacts: [["開発元", "Buğra Özden"], ["プラットフォーム", "PC（Windows）、Steam"], ["開発状況", "開発中"], ["ゲームの言語", "英語・トルコ語・ドイツ語・簡体字中国語"]],
     pressButton: "プレスキットをダウンロード",
     pressSize: "ZIP · 6.8 MB",
+    pressCoverageTitle: "掲載メディア",
     callTitle: "港の最新情報をチェック",
     callText: "ゲームは開発中です。Steamでウィッシュリストに追加して発売情報を受け取ろう。YouTubeでは新しいショート動画も公開しています。",
     youtubeButton: "YouTubeチャンネル",
