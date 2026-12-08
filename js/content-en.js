@@ -93,6 +93,18 @@ const SITE = {
             ],
         },
         {
+            title: "Ozden DB: Database Editor",
+            texts: [
+                "A small, free database editor for macOS, Windows and Linux: tables, edits, SQL and SSH tunnels in a quiet window, with defaults that keep your data safe.",
+                "Its window is written in plain JavaScript with <b>basic.js</b> and the <b>OzdenUI</b> components; the work with the database is done in Rust (Tauri). Open source (Apache 2.0).",
+            ],
+            images: ["img/ozden-db1.jpg", "img/ozden-db2.jpg", "img/ozden-db3.jpg"],
+            links: [
+                { text: "Web site", url: "https://bug7a.github.io/ozden-db/", primary: 1 },
+                { text: "Source code", url: "https://github.com/bug7a/ozden-db" },
+            ],
+        },
+        {
             title: "Kodlama: Kod Yazma Eğitimi",
             texts: [
                 "Bu eğitim uygulaması; çocuklara, gerçek bir programlama dili (JavaScript) kullanarak, algoritma geliştirme ve problem çözme deneyimi kazandırmak için tasarlanmıştır.",
@@ -161,6 +173,7 @@ const SITE = {
         { text: "basic.js — UI Core Library", image: "img/logo/basicjs.svg", url: "https://bug7a.github.io/basic.js/" },
         { text: "OzdenUI — Components", image: "img/logo/ozdenui-components.svg", url: "https://bug7a.github.io/js-components/" },
         { text: "OzdenUI — App Templates", image: "img/logo/ozdenui-app-templates.svg", url: "https://github.com/bug7a/js-components" },
+        { text: "Ozden DB — Database Editor", image: "img/logo/ozden-db.svg", url: "https://github.com/bug7a/ozden-db" },
     ],
 
     // WHY: The address is an image and is written by code, so it is not read by spam robots.

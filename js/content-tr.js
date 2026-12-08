@@ -95,6 +95,18 @@ const SITE = {
             ],
         },
         {
+            title: "Ozden DB: Veritabanı Editörü",
+            texts: [
+                "macOS, Windows ve Linux için küçük, ücretsiz bir veritabanı editörü: tablolar, düzenleme, SQL ve SSH tünelleri sakin bir pencerede; varsayılanları verinizi korur.",
+                "Penceresi düz JavaScript ile, <b>basic.js</b> ve <b>OzdenUI</b> bileşenleriyle yazıldı; veritabanıyla yapılan iş Rust'ta (Tauri). Açık kaynak (Apache 2.0).",
+            ],
+            images: ["img/ozden-db1.jpg", "img/ozden-db2.jpg", "img/ozden-db3.jpg"],
+            links: [
+                { text: "İnternet Sitesi", url: "https://bug7a.github.io/ozden-db/", primary: 1 },
+                { text: "Kaynak Kodu", url: "https://github.com/bug7a/ozden-db" },
+            ],
+        },
+        {
             title: "Kodlama: Kod Yazma Eğitimi",
             texts: [
                 "Bu eğitim uygulaması; çocuklara, gerçek bir programlama dili (JavaScript) kullanarak, algoritma geliştirme ve problem çözme deneyimi kazandırmak için tasarlanmıştır.",
@@ -163,6 +175,7 @@ const SITE = {
         { text: "basic.js — Çekirdek Kütüphane", image: "img/logo/basicjs.svg", url: "https://bug7a.github.io/basic.js/" },
         { text: "OzdenUI — Bileşenler", image: "img/logo/ozdenui-components.svg", url: "https://bug7a.github.io/js-components/" },
         { text: "OzdenUI — Uygulama Şablonları", image: "img/logo/ozdenui-app-templates.svg", url: "https://github.com/bug7a/js-components" },
+        { text: "Ozden DB — Veritabanı Editörü", image: "img/logo/ozden-db.svg", url: "https://github.com/bug7a/ozden-db" },
     ],
 
     // WHY: Adres bir resimdir ve kodla birleştirilir, böylece spam robotları okuyamaz.

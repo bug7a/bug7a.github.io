@@ -2424,8 +2424,8 @@ Site.layout = function () {
         item.caption.css.bottom = (isSmall) ? "10px" : "16px";
     });
 
-    // OPEN SOURCE: 3, 2 or 1 columns
-    const osCols = (width >= 820) ? 3 : (width >= 540) ? 2 : 1;
+    // OPEN SOURCE: 4 columns, 2 or 1 (WHY 4 and not 3: with four cards no card is left alone on a second row)
+    const osCols = (width >= 820) ? 4 : (width >= 540) ? 2 : 1;
     const osWidth = Math.floor((width - (18 * (osCols - 1))) / osCols);
     Site.osCards.forEach(function (card) { card.width = osWidth; });
 
