@@ -18,3 +18,4 @@ Sitemap: https://bug7a.github.io/ozdenui-tauri-template/sitemap.xml
 Sitemap: https://bug7a.github.io/ozdenui-skills/sitemap.xml
 Sitemap: https://bug7a.github.io/ozden-db/sitemap.xml
 Sitemap: https://bug7a.github.io/ozden-ftp/sitemap.xml
+Sitemap: https://bug7a.github.io/ozdenui-game/sitemap.xml
