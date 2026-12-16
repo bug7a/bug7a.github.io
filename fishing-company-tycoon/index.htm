@@ -13,10 +13,11 @@
     <meta name="theme-color" content="#0B1420">
     <meta name="robots" content="index, follow, max-image-preview:large">
 
-    <!-- SEO: two languages at the same address: ?lang=tr / ?lang=en (js/site.js; the default one has no ?lang).
-         The address of the site is not known yet: when it is, run `python3 set-site-url.py https://.../` in this folder.
-         It writes CONFIG.siteURL (js/config.js), the SITE-URL block below (canonical, hreflang, og:url, a full og:image:
+    <!-- SEO: every language at the same address: ?lang=tr, ?lang=de... (js/site.js; the default one, English, has no ?lang).
+         When the address of the site changes, run `python3 set-site-url.py https://.../` in this folder.
+         It writes CONFIG.siteURL (js/config.js), the SITE-URL block below (hreflang, og:url, a full og:image:
          link previews do not run JavaScript), the full addresses of the JSON-LD and sitemap.xml.
+         No canonical here: every ?lang address gets this same HTML; js/site.js writes the canonical of the language shown.
          The <noscript> part and the JSON-LD are made from js/texts.js: keep them the same when the texts change. -->
 
     <!-- SOCIAL (link preview) -->
@@ -34,8 +35,7 @@
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="zh_CN">
     <meta property="og:locale:alternate" content="ja_JP">
-    <!-- SITE-URL START: written by `python3 set-site-url.py <address>` (canonical, hreflang, og:url, og:image with the full address) -->
-    <link rel="canonical" href="https://bug7a.github.io/fishing-company-tycoon/">
+    <!-- SITE-URL START: written by `python3 set-site-url.py <address>` (hreflang, og:url, og:image with the full address; the canonical: js/site.js) -->
     <link rel="alternate" hreflang="en" href="https://bug7a.github.io/fishing-company-tycoon/">
     <link rel="alternate" hreflang="tr" href="https://bug7a.github.io/fishing-company-tycoon/?lang=tr">
     <link rel="alternate" hreflang="de" href="https://bug7a.github.io/fishing-company-tycoon/?lang=de">
