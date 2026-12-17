@@ -134,13 +134,13 @@ const FooterSection = function (params = {}) {
 
                 SITE.space(2);
 
-                SITE.link(CONFIG.email, function () { go("mailto:" + CONFIG.email); }, 1, L.small + 1);
+                SITE.link(CONFIG.email, function () { basic.go("mailto:" + CONFIG.email); }, 1, L.small + 1);
 
                 if (CONFIG.phone) {
-                    SITE.link(CONFIG.phone, function () { go("tel:" + CONFIG.phone.replace(/ /g, "")); }, 1, L.small + 1);
+                    SITE.link(CONFIG.phone, function () { basic.go("tel:" + CONFIG.phone.replace(/ /g, "")); }, 1, L.small + 1);
                 }
 
-                SITE.link("GitHub", function () { go(CONFIG.githubURL, "_blank"); }, 1, L.small + 1);
+                SITE.link("GitHub", function () { basic.go(CONFIG.githubURL, "_blank"); }, 1, L.small + 1);
 
                 SITE.link(SITE.T.menu.contact, function () { params.onNavClick("contact"); }, 1, L.small + 1);
 
@@ -166,7 +166,7 @@ const FooterSection = function (params = {}) {
                     textColor: SITE.ON_DARK_FAINT,
                 });
 
-                SITE.link(CONFIG.authorName, function () { go(CONFIG.authorURL, "_blank"); }, 1, L.small);
+                SITE.link(CONFIG.authorName, function () { basic.go(CONFIG.authorURL, "_blank"); }, 1, L.small);
 
                 Label({
                     text: "· " + CONFIG.brandName + ". " + T.rights,

@@ -162,7 +162,7 @@ const DemoSection = function () {
             kind: "ghost",
             height: 44,
             fontSize: 14,
-            onClick: function () { go(CONFIG.demoURL, "_blank"); },
+            onClick: function () { basic.go(CONFIG.demoURL, "_blank"); },
         });
 
     SITE.endSection();

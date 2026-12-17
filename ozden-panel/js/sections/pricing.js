@@ -18,7 +18,7 @@ const PricingSection = function () {
     const onCardButtonClick = function (item) {
 
         if (item.action == "download") {
-            go(CONFIG.downloadURL, "_blank");
+            basic.go(CONFIG.downloadURL, "_blank");
             return;
         }
 

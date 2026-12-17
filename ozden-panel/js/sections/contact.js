@@ -90,7 +90,7 @@ const ContactSection = function () {
             + (packageName ? packageName + "\n" : "") + "\n"
             + messageInput.getInputValue() + "\n";
 
-        go("mailto:" + CONFIG.email
+        basic.go("mailto:" + CONFIG.email
             + "?subject=" + encodeURIComponent(subject)
             + "&body=" + encodeURIComponent(body));
 
@@ -404,14 +404,14 @@ const ContactSection = function () {
                 });
 
                 SITE.link(CONFIG.email, function () {
-                    go("mailto:" + CONFIG.email);
+                    basic.go("mailto:" + CONFIG.email);
                 }, 1, L.lead);
                 that.elem.style.fontFamily = SITE.BOLD;
                 that.textColor = SITE.PRIMARY_LIGHT;
 
                 if (CONFIG.phone) {
                     SITE.link(CONFIG.phone, function () {
-                        go("tel:" + CONFIG.phone.replace(/ /g, ""));
+                        basic.go("tel:" + CONFIG.phone.replace(/ /g, ""));
                     }, 1, L.body);
                 }
 

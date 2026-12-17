@@ -66,7 +66,7 @@ const OpenSourceSection = function () {
                         kind: "light",
                         height: 48,
                         fontSize: 15,
-                        onClick: function () { go(CONFIG.githubURL, "_blank"); },
+                        onClick: function () { basic.go(CONFIG.githubURL, "_blank"); },
                     });
 
                     SITE.button({
@@ -74,7 +74,7 @@ const OpenSourceSection = function () {
                         kind: "ghost-dark",
                         height: 48,
                         fontSize: 15,
-                        onClick: function () { go(CONFIG.handbookURL, "_blank"); },
+                        onClick: function () { basic.go(CONFIG.handbookURL, "_blank"); },
                     });
 
                 endGroup();
