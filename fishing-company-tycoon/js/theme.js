@@ -184,6 +184,17 @@ SITE.steamButton = function (params = {}) {
     return SITE.button(Object.assign({ icon: "steam", text: CONFIG.steamURL ? SITE.T.steamButton : SITE.T.steamSoon, url: CONFIG.steamURL }, params));
 };
 
+// The demo on Steam (CONFIG.steamDemoURL)
+SITE.steamDemoButton = function (params = {}) {
+    return SITE.steamButton(Object.assign({ text: SITE.T.steamDemoButton, url: CONFIG.steamDemoURL }, params));
+};
+
+// The demo in the browser (CONFIG.demoURL). Beside the Steam demo it says only that it runs in the browser.
+SITE.browserDemoButton = function (params = {}) {
+    const text = CONFIG.steamDemoURL ? SITE.T.browserDemoButton : SITE.T.demoButton;
+    return SITE.button(Object.assign({ icon: "gamepad", text: text, url: CONFIG.demoURL }, params));
+};
+
 // *** PICTURES:
 // A picture of `width`, its height from its ratio (16:9 for the screenshots). lazy: loaded when it is near the screen.
 SITE.picture = function (file, width, ratio = 9 / 16, params = {}) {

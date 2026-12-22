@@ -53,7 +53,9 @@ const TEXTS = {
         heroText: "Send your ships to the fishing grounds, truck the catch to the markets that pay the most, research better gear, and grow a fleet that works by itself. A relaxed management game on a living island.",
         heroVideoButton: "Watch the video",
         demoButton: "Play the free demo",
-        heroNote: "In development · PC (Windows) · English, Turkish, German, Chinese",
+        steamDemoButton: "Free demo on Steam",
+        browserDemoButton: "Play in your browser",
+        heroNote: "In development · PC (Windows) · 10 languages",
 
         // VIDEO
         videoEyebrow: "Watch",
@@ -82,7 +84,7 @@ const TEXTS = {
         factsTitle: "What is in the harbor",
         facts: [
             ["6", "ship types"], ["7", "kinds of trucks"], ["20", "fishing grounds"], ["12", "kinds of fish and seafood"],
-            ["4", "towns with their own prices"], ["10", "technology columns"], ["11", "chapters of tasks"], ["4", "languages: English, Turkish, German, Chinese"],
+            ["4", "towns with their own prices"], ["10", "technology columns"], ["11", "chapters of tasks"], ["10", "languages in the game"],
         ],
 
         // SCREENSHOTS
@@ -100,7 +102,7 @@ const TEXTS = {
         ],
         pressTitle: "Press kit",
         pressText: "Writing about the game or showing it in a video? The logo, the icon, the key art and the screenshots are in one file. You may use them to write about or show the game.",
-        pressFacts: [["Developer", "Buğra Özden"], ["Platform", "PC (Windows), Steam"], ["Status", "In development"], ["Languages", "English, Turkish, German, Simplified Chinese"]],
+        pressFacts: [["Developer", "Buğra Özden"], ["Platform", "PC (Windows), Steam"], ["Status", "In development"], ["Languages", "English, Turkish, German, French, Spanish (Latin America), Portuguese (Brazil), Polish, Russian, Simplified Chinese, Japanese"]],
         pressButton: "Download the press kit",
         pressSize: "ZIP · 6.8 MB",
         pressCoverageTitle: "In the press",
@@ -131,7 +133,9 @@ const TEXTS = {
         heroText: "Gemilerini av sahalarına gönder, balığı en çok para veren pazara kamyonla taşı, daha iyi donanım geliştir ve kendi kendine çalışan bir filo büyüt. Yaşayan bir adada, sakin bir yönetim oyunu.",
         heroVideoButton: "Videoyu izle",
         demoButton: "Ücretsiz demoyu oyna",
-        heroNote: "Geliştiriliyor · PC (Windows) · İngilizce, Türkçe, Almanca, Çince",
+        steamDemoButton: "Steam'de ücretsiz demo",
+        browserDemoButton: "Tarayıcıda oyna",
+        heroNote: "Geliştiriliyor · PC (Windows) · 10 dil",
 
         // VIDEO
         videoEyebrow: "İzle",
@@ -160,7 +164,7 @@ const TEXTS = {
         factsTitle: "Limanda neler var",
         facts: [
             ["6", "gemi türü"], ["7", "çeşit kamyon"], ["20", "av sahası"], ["12", "çeşit balık ve deniz ürünü"],
-            ["4", "kendi fiyatı olan kasaba"], ["10", "teknoloji sütunu"], ["11", "bölüm görev"], ["4", "dil: İngilizce, Türkçe, Almanca, Çince"],
+            ["4", "kendi fiyatı olan kasaba"], ["10", "teknoloji sütunu"], ["11", "bölüm görev"], ["10", "oyun dili"],
         ],
 
         // SCREENSHOTS
@@ -178,7 +182,7 @@ const TEXTS = {
         ],
         pressTitle: "Basın kiti",
         pressText: "Oyun hakkında yazıyor ya da bir videoda gösteriyor musun? Logo, simge, kapak resmi ve ekran görüntüleri tek dosyada. Oyunu anlatmak ve göstermek için kullanabilirsin.",
-        pressFacts: [["Geliştirici", "Buğra Özden"], ["Platform", "PC (Windows), Steam"], ["Durum", "Geliştiriliyor"], ["Diller", "İngilizce, Türkçe, Almanca, Basitleştirilmiş Çince"]],
+        pressFacts: [["Geliştirici", "Buğra Özden"], ["Platform", "PC (Windows), Steam"], ["Durum", "Geliştiriliyor"], ["Diller", "İngilizce, Türkçe, Almanca, Fransızca, İspanyolca (Latin Amerika), Portekizce (Brezilya), Lehçe, Rusça, Basitleştirilmiş Çince, Japonca"]],
         pressButton: "Basın kitini indir",
         pressSize: "ZIP · 6,8 MB",
         pressCoverageTitle: "Basında",

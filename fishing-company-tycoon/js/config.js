@@ -25,6 +25,9 @@ const CONFIG = {
     // The Steam page of the game (ex: "https://store.steampowered.com/app/1234560/Fishing_Company_Tycoon/")
     // (utm: Steamworks > UTM Analytics shows the visits and wishlists that came from this site)
     steamURL: "https://store.steampowered.com/app/5452400/Fishing_Company_Tycoon_Harbor_to_Market/?utm_source=website&utm_medium=referral&utm_campaign=site",
+    // The free demo on Steam: the store page of the game (its Download Demo button). "": not out yet, the page shows the
+    // demo in the browser. python3 steam-demo-out.py writes it, with the texts of index.htm and the press kit.
+    steamDemoURL: "",
     // The free demo in the browser (itch.io). "": no demo button
     demoURL: "https://bug7a.itch.io/fishing-company-tycoon-demo",
     // The intro video on YouTube (ex: "https://www.youtube.com/watch?v=XXXXXXXXXXX", "https://youtu.be/XXXXXXXXXXX")
