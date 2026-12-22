@@ -99,7 +99,9 @@ Sections.hero = function (params = {}) {
     const L = SITE.L, T = SITE.T;
     const height = L.mobile ? Math.max(640, L.h) : Math.min(Math.max(L.h, 660), 900);
 
-    const box = Box({ width: "100%", height: height, color: SITE.BG, clipContent: 1 });
+    // WHY auto: `height` is only the smallest height (the group below, min-height). On a small phone the texts and the
+    // buttons are taller than the screen: a fixed height made the texts shorter and cut their last line.
+    const box = Box({ width: "100%", height: "auto", color: SITE.BG, clipContent: 1 });
     SITE.sections.top = box;
 
     createIn(box, function () {
@@ -117,7 +119,8 @@ Sections.hero = function (params = {}) {
         that.elem.style.background = "radial-gradient(ellipse 60% 55% at 50% 48%, rgba(6, 14, 24, 0.62), rgba(6, 14, 24, 0.25) 70%, rgba(6, 14, 24, 0.1))," +
             " linear-gradient(to bottom, rgba(11, 20, 32, 0.55) 0%, rgba(11, 20, 32, 0) 18%, rgba(11, 20, 32, 0) 70%, " + SITE.BG + " 100%)";
 
-        VGroup({ clipContent: 0, width: "100%", height: "100%", align: "center center", gap: L.mobile ? 16 : 20, padding: [L.gutter, L.headerH] });
+        VGroup({ clipContent: 0, width: "100%", height: "auto", align: "center center", gap: L.mobile ? 16 : 20, padding: [L.gutter, L.headerH],
+            css: { position: "relative", minHeight: height + "px" } });
             that.elem.classList.add("site-in");
 
             const logoW = Math.min(L.mobile ? 320 : 540, L.content);
