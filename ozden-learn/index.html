@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Ozden Learn – learn to write code by making small projects</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn to write code in your browser, for free: sixteen small projects, from Hello world to a snake game, with the page you make running beside your code. For people who have never written code. No account, nothing to install. In English and Turkish.">
+    <meta name="keywords" content="Ozden Learn, learn to code, learn to code online, learn programming, coding for beginners, JavaScript for beginners, first programming projects, learn by doing, coding for kids, kod öğrenme, programlama öğrenme, basic.js, free, open source, macOS, Windows, Linux">
+    <meta name="author" content="Bugra Ozden">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="color-scheme" content="light">
+    <meta name="robots" content="index, follow">
+
+    <!-- THE LANGUAGES: one file, the Turkish page is ?lang=tr (its canonical address is written by js/site.js). The lines
+         between the marks are written by tools/check-languages.js -->
+    <!-- HREFLANG -->
+    <link rel="alternate" hreflang="en" href="https://bug7a.github.io/ozden-learn/">
+    <link rel="alternate" hreflang="tr" href="https://bug7a.github.io/ozden-learn/?lang=tr">
+    <link rel="alternate" hreflang="x-default" href="https://bug7a.github.io/ozden-learn/">
+    <!-- /HREFLANG -->
+
+    <!-- SOCIAL (link preview). Full addresses: a link preview does not run JavaScript.
+         The picture is the first screen of the page: node test/screenshot.js "__projects/webpage-ozden-learn/index.html?lang=en" --og __projects/webpage-ozden-learn/images/og-image.jpg -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ozden Learn">
+    <meta property="og:title" content="Ozden Learn – learn to write code by making small projects">
+    <meta property="og:description" content="Learn to write code in your browser, for free: sixteen small projects, from Hello world to a snake game, with the page you make running beside your code. For people who have never written code. No account, nothing to install. In English and Turkish.">
+    <!-- LOCALES -->
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="tr_TR">
+    <!-- /LOCALES -->
+    <meta property="og:url" content="https://bug7a.github.io/ozden-learn/">
+    <meta property="og:image" content="https://bug7a.github.io/ozden-learn/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The website of Ozden Learn: write your first code and see it run, with the live demo">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- STRUCTURED DATA (schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Ozden Learn",
+        "description": "Free lessons in the browser for people who have never written code: sixteen small projects, with the page they make running beside their code.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and the screen of a computer or a tablet",
+        "inLanguage": ["en", "tr"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "url": "https://bug7a.github.io/ozden-learn/",
+        "image": "https://bug7a.github.io/ozden-learn/images/logo.png",
+        "screenshot": "https://bug7a.github.io/ozden-learn/images/og-image.jpg",
+        "author": { "@type": "Person", "name": "Buğra Özden", "url": "https://bug7a.github.io/" }
+    }
+    </script>
+
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+
+    <!-- LIBRARY FILES (the basic folder of the repository; tools/make-site.sh makes a copy that works alone) -->
+    <link rel="preload" href="basic/font/open-sans/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="basic/font/open-sans/OpenSans-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="basic/basic.min.css">
+    <script src="basic/basic.min.js" type="text/javascript" charset="utf-8"></script>
+    <script src="basic/scroll-bar.min.js" type="text/javascript" charset="utf-8"></script>
+
+    <!-- COMPONENT FILES (OzdenUI in the minimal look) -->
+    <script src="comp/components.min.js" type="text/javascript" charset="utf-8"></script>
+
+    <!-- SITE FILES: the texts (texts.js first, then a file for each language), the settings and the look, the sections -->
+    <!-- TEXTS -->
+    <script src="js/texts.js" type="text/javascript" charset="utf-8"></script>
+    <!-- /TEXTS -->
+    <script src="js/site.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections.js" type="text/javascript" charset="utf-8"></script>
+
+    <!--
+
+    /* Bismillah */
+
+    OZDEN LEARN WEBSITE - v0.1
+    - The page of Ozden Learn (__projects/ozden-learn) in the minimal look of OzdenUI, light and dark, drawn with basic.js
+      and the OzdenUI components (js/site.js, js/sections.js). The version in the browser and the live demo are the app itself (app/).
+    - Texts in English and Turkish: js/texts.js  |  Settings, colors, sizes: js/site.js  |  Notes: readme.md
+    - A copy that works alone, the app in its app/ folder: tools/make-site.sh (_dist/webpage-ozden-learn/).
+
+    Started Date: December 2026
+    Webpage: https://bug7a.github.io/ozden-learn/
+
+    Copyright 2026 Bugra Ozden <bugra.ozden@gmail.com> (https://bug7a.github.io/)
+    Licensed under the Apache License, Version 2.0
+    SPDX-License-Identifier: Apache-2.0
+
+    -->
+
+    <style>
+
+        html, body {
+            background-color: #FFFFFF;
+        }
+
+        /* The text shown when JavaScript is off */
+        .noscript-box {
+            position: absolute;
+            left: 0px;
+            top: 0px;
+            width: 100%;
+            height: 100%;
+            overflow: auto; /* WHY: basic.css turns off the scrolling of <body>. */
+            padding: 40px 20px;
+            box-sizing: border-box;
+            font-family: opensans, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(0, 0, 0, 0.85);
+            text-align: center;
+        }
+
+        .noscript-box a {
+            color: #1F1F1F;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <noscript>
+        <div class="noscript-box">
+            <h1>Ozden Learn</h1>
+            <p>Free lessons in your browser, for people who have never written code. You make sixteen small projects, from a
+               button that says hello to a snake game, and your page runs beside your code while you type.</p>
+            <h2>The projects</h2>
+            <p>Hello world, multiplication table, calculator, dice, tic-tac-toe, counter, wall clock, stopwatch, math game,
+               color dictionary, letter counter, grade average, password maker, drive the rocket, searchable list, snake.</p>
+            <h2>How it teaches</h2>
+            <p>A number in the code is a measure on the page, in the same color. A step is done when the page does what it
+               should. Mistakes are told in plain words, hints come before the solution, and a handbook explains every word.
+               Then you make pages of your own and save them as one file that opens in any browser.</p>
+            <h2>Nothing to sign up for</h2>
+            <p>No account, no telemetry, nothing to install: your code stays in your browser. In English and Turkish.</p>
+            <p>A desktop app is being prepared: there is nothing to download yet. It will be free and open source
+               (Apache License 2.0), for macOS, Windows and Linux. Made by <a href="https://bug7a.github.io/">Buğra Özden</a>.</p>
+            <p>This page is drawn with JavaScript: the lessons need it too. Turn it on to start.</p>
+        </div>
+    </noscript>
+
+</body>
+
+</html>
