@@ -105,6 +105,17 @@ const SITE = {
             ],
         },
         {
+            title: "Ozden Learn: Write Your First Code",
+            texts: [
+                "Free lessons for people who have never written code: sixteen small projects, from a button that says hello to a snake game. Your page runs next to your code while you type, and a step is done when the page does what was asked.",
+                "It opens in the browser, in English and Turkish, with nothing to install and no account. Written in plain JavaScript with <b>basic.js</b> and the <b>OzdenUI</b> components; a desktop app (Tauri) is on the way.",
+            ],
+            images: ["img/ozden-learn1.jpg", "img/ozden-learn2.jpg", "img/ozden-learn3.jpg"],
+            links: [
+                { text: "Web site", url: "https://bug7a.github.io/ozden-learn/", primary: 1 },
+            ],
+        },
+        {
             title: "Kodlama: Kod Yazma Eğitimi",
             texts: [
                 "Bu eğitim uygulaması; çocuklara, gerçek bir programlama dili (JavaScript) kullanarak, algoritma geliştirme ve problem çözme deneyimi kazandırmak için tasarlanmıştır.",

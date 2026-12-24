@@ -107,6 +107,17 @@ const SITE = {
             ],
         },
         {
+            title: "Ozden Learn: İlk Kodunuzu Yazın",
+            texts: [
+                "Hiç kod yazmamış olanlar için ücretsiz dersler: merhaba diyen bir düğmeden yılan oyununa on altı küçük proje. Siz yazarken sayfanız kodunuzun yanında çalışır; sayfa istenen işi yapınca adım tamamlanır.",
+                "Tarayıcıda, Türkçe ve İngilizce açılır; kurulum ve hesap istemez. Düz JavaScript ile, <b>basic.js</b> ve <b>OzdenUI</b> bileşenleriyle yazıldı; masaüstü uygulaması (Tauri) yolda.",
+            ],
+            images: ["img/ozden-learn1-tr.jpg", "img/ozden-learn2-tr.jpg", "img/ozden-learn3-tr.jpg"],
+            links: [
+                { text: "İnternet Sitesi", url: "https://bug7a.github.io/ozden-learn/?lang=tr", primary: 1 },
+            ],
+        },
+        {
             title: "Kodlama: Kod Yazma Eğitimi",
             texts: [
                 "Bu eğitim uygulaması; çocuklara, gerçek bir programlama dili (JavaScript) kullanarak, algoritma geliştirme ve problem çözme deneyimi kazandırmak için tasarlanmıştır.",
