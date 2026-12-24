@@ -35,14 +35,14 @@ const SITE_CONFIG = {
     version: "0.1.0",
     // 0: no file to download and no public repository yet. 1: the downloads below, the links to the repository, the
     // build from the source.
-    isReleased: 0,
+    isReleased: 1,
     // Here pages that read the app, on the web the app itself (tools/make-site.sh)
     appPage: "app/", // the app in the browser: ?lang=tr&project=dice (readAddress in the app.js of the app)
     demoPage: "app/demo.html", // the same with the scenes of the demo (app/scenes.js)
     siteURL: "https://bug7a.github.io/ozden-learn/", // the address of the page (canonical, hreflang, sitemap.xml)
     repositoryURL: "https://github.com/bug7a/ozden-learn",
     releasesURL: "https://github.com/bug7a/ozden-learn/releases",
-    licenseURL: "https://www.apache.org/licenses/LICENSE-2.0",
+    licenseURL: "https://github.com/bug7a/ozden-learn/blob/main/LICENSE",
     authorURL: "https://bug7a.github.io/",
     claudeCodeURL: "https://claude.com/product/claude-code",
     databaseURL: "https://bug7a.github.io/ozden-db/", // Ozden DB and Ozden FTP, the other apps of the family
@@ -51,17 +51,17 @@ const SITE_CONFIG = {
     // the sizes from `gh release view vX.Y.Z --json assets`, Ex: size: "6.0 MB" (an empty one is not shown).
     downloads: {
         mac: [
-            { key: "macArm", type: ".dmg", file: "Ozden.Learn_{version}_aarch64.dmg", size: "" },
-            { key: "macIntel", type: ".dmg", file: "Ozden.Learn_{version}_x64.dmg", size: "" },
+            { key: "macArm", type: ".dmg", file: "Ozden.Learn_{version}_aarch64.dmg", size: "2.7 MB" },
+            { key: "macIntel", type: ".dmg", file: "Ozden.Learn_{version}_x64.dmg", size: "2.8 MB" },
         ],
         windows: [
-            { key: "windowsSetup", type: ".exe", file: "Ozden.Learn_{version}_x64-setup.exe", size: "" },
-            { key: "windowsMsi", type: ".msi", file: "Ozden.Learn_{version}_x64_en-US.msi", size: "" },
+            { key: "windowsSetup", type: ".exe", file: "Ozden.Learn_{version}_x64-setup.exe", size: "2.3 MB" },
+            { key: "windowsMsi", type: ".msi", file: "Ozden.Learn_{version}_x64_en-US.msi", size: "3.2 MB" },
         ],
         linux: [
-            { key: "linuxDeb", type: ".deb", file: "Ozden.Learn_{version}_amd64.deb", size: "" },
-            { key: "linuxRpm", type: ".rpm", file: "Ozden.Learn-{version}-1.x86_64.rpm", size: "" },
-            { key: "linuxAppImage", type: "", file: "Ozden.Learn_{version}_amd64.AppImage", size: "" },
+            { key: "linuxDeb", type: ".deb", file: "Ozden.Learn_{version}_amd64.deb", size: "3.2 MB" },
+            { key: "linuxRpm", type: ".rpm", file: "Ozden.Learn-{version}-1.x86_64.rpm", size: "3.2 MB" },
+            { key: "linuxAppImage", type: "", file: "Ozden.Learn_{version}_amd64.AppImage", size: "82 MB" },
         ],
     },
     systems: ["mac", "windows", "linux"],

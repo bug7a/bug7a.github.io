@@ -108,11 +108,12 @@ const SITE = {
             title: "Ozden Learn: Write Your First Code",
             texts: [
                 "Free lessons for people who have never written code: sixteen small projects, from a button that says hello to a snake game. Your page runs next to your code while you type, and a step is done when the page does what was asked.",
-                "It opens in the browser, in English and Turkish, with nothing to install and no account. Written in plain JavaScript with <b>basic.js</b> and the <b>OzdenUI</b> components; a desktop app (Tauri) is on the way.",
+                "It opens in the browser, in English and Turkish, with nothing to install and no account. It is also a desktop app for macOS, Windows and Linux (Tauri). Written in plain JavaScript with <b>basic.js</b> and the <b>OzdenUI</b> components. Open source (Apache 2.0).",
             ],
             images: ["img/ozden-learn1.jpg", "img/ozden-learn2.jpg", "img/ozden-learn3.jpg"],
             links: [
                 { text: "Web site", url: "https://bug7a.github.io/ozden-learn/", primary: 1 },
+                { text: "Source code", url: "https://github.com/bug7a/ozden-learn" },
             ],
         },
         {
@@ -185,6 +186,7 @@ const SITE = {
         { text: "OzdenUI — Components", image: "img/logo/ozdenui-components.svg", url: "https://bug7a.github.io/js-components/" },
         { text: "OzdenUI — App Templates", image: "img/logo/ozdenui-app-templates.svg", url: "https://github.com/bug7a/js-components" },
         { text: "Ozden DB — Database Editor", image: "img/logo/ozden-db.svg", url: "https://github.com/bug7a/ozden-db" },
+        { text: "Ozden Learn — First Coding Lessons", image: "img/logo/ozden-learn.svg", url: "https://github.com/bug7a/ozden-learn" },
     ],
 
     // WHY: The address is an image and is written by code, so it is not read by spam robots.

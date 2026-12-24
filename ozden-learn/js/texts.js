@@ -172,7 +172,7 @@ const SITE_TEXTS = {
             notes: {
                 mac: "For macOS 12.3 or newer. The app is not signed with a certificate yet, so macOS asks once: when it says that the app can not be opened, open System Settings → Privacy & Security and press Open Anyway.",
                 windows: "The setup files are not signed with a certificate yet: when SmartScreen says \"Windows protected your PC\", press More info, then Run anyway.",
-                linux: "The AppImage carries its own WebKitGTK, so it is larger; give it the right to run: chmod +x Ozden*.AppImage",
+                linux: "The Debian package was installed and started on Ubuntu 22.04 and 24.04; nobody has gone through the lessons on Linux yet. The AppImage carries its own WebKitGTK, so it is larger; give it the right to run: chmod +x Ozden*.AppImage",
             },
             allVersions: "All the versions and their notes, on GitHub",
             sourceTitle: "Or build it from the source",
@@ -344,7 +344,7 @@ const SITE_TEXTS = {
             notes: {
                 mac: "macOS 12.3 ya da yenisi için. Uygulama henüz bir sertifikayla imzalı değil, bu yüzden macOS bir kez sorar: uygulamanın açılamadığını söylerse Sistem Ayarları → Gizlilik ve Güvenlik'i aç ve Yine de Aç'a bas.",
                 windows: "Kurulum dosyaları henüz bir sertifikayla imzalı değil: SmartScreen \"Windows bilgisayarınızı korudu\" derse Ek bilgi'ye, sonra Yine de çalıştır'a bas.",
-                linux: "AppImage kendi WebKitGTK'sını taşır, bu yüzden daha büyüktür; çalışma izni ver: chmod +x Ozden*.AppImage",
+                linux: "Debian paketi Ubuntu 22.04 ve 24.04'e kuruldu ve açıldı; dersleri Linux'ta henüz kimse baştan sona denemedi. AppImage kendi WebKitGTK'sını taşır, bu yüzden daha büyüktür; çalışma izni ver: chmod +x Ozden*.AppImage",
             },
             allVersions: "Bütün sürümler ve notları GitHub'da",
             sourceTitle: "Ya da kaynaktan derle",

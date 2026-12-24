@@ -110,11 +110,12 @@ const SITE = {
             title: "Ozden Learn: İlk Kodunuzu Yazın",
             texts: [
                 "Hiç kod yazmamış olanlar için ücretsiz dersler: merhaba diyen bir düğmeden yılan oyununa on altı küçük proje. Siz yazarken sayfanız kodunuzun yanında çalışır; sayfa istenen işi yapınca adım tamamlanır.",
-                "Tarayıcıda, Türkçe ve İngilizce açılır; kurulum ve hesap istemez. Düz JavaScript ile, <b>basic.js</b> ve <b>OzdenUI</b> bileşenleriyle yazıldı; masaüstü uygulaması (Tauri) yolda.",
+                "Tarayıcıda, Türkçe ve İngilizce açılır; kurulum ve hesap istemez. macOS, Windows ve Linux için masaüstü uygulaması da var (Tauri). Düz JavaScript ile, <b>basic.js</b> ve <b>OzdenUI</b> bileşenleriyle yazıldı. Açık kaynak (Apache 2.0).",
             ],
             images: ["img/ozden-learn1-tr.jpg", "img/ozden-learn2-tr.jpg", "img/ozden-learn3-tr.jpg"],
             links: [
                 { text: "İnternet Sitesi", url: "https://bug7a.github.io/ozden-learn/?lang=tr", primary: 1 },
+                { text: "Kaynak Kodu", url: "https://github.com/bug7a/ozden-learn" },
             ],
         },
         {
@@ -187,6 +188,7 @@ const SITE = {
         { text: "OzdenUI — Bileşenler", image: "img/logo/ozdenui-components.svg", url: "https://bug7a.github.io/js-components/" },
         { text: "OzdenUI — Uygulama Şablonları", image: "img/logo/ozdenui-app-templates.svg", url: "https://github.com/bug7a/js-components" },
         { text: "Ozden DB — Veritabanı Editörü", image: "img/logo/ozden-db.svg", url: "https://github.com/bug7a/ozden-db" },
+        { text: "Ozden Learn — İlk Kod Dersleri", image: "img/logo/ozden-learn.svg", url: "https://github.com/bug7a/ozden-learn" },
     ],
 
     // WHY: Adres bir resimdir ve kodla birleştirilir, böylece spam robotları okuyamaz.
