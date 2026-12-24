@@ -8,21 +8,23 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- , user-scalable=no -->
 
         <!-- LIBRARY FILES -->
-        <link rel="preload" href="../basic/font/open-sans/OpenSans-Regular.ttf" as="font" crossorigin="anonymous">
+        <link rel="preload" href="../basic/font/open-sans/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
         <link rel="stylesheet" type="text/css" href="../basic/basic.min.css">
         <script src="../basic/basic.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../basic/scroll-bar.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../common/theme.min.js" type="text/javascript" charset="utf-8"></script>
 
         <!-- COMPONENTS -->
-        <script src="../comp/tiny-select.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/select-box.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/toggle.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/slider.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/smart-button.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/dialog.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="../comp/button-with-icon.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/hold-to-confirm-button.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/progress-bar.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/gauge.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="../comp/chart-box.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/graph-box.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/scroll-area.min.js" type="text/javascript" charset="utf-8"></script>
 
         <!--
 
@@ -147,32 +149,19 @@
 
             PRINTERS.forEach(initPrinter);
 
-            // BOX: Full screen scrollable container
-            // WHY: page does not scroll. Scrollable content must be inside a Box with scrollY: 1.
-            startBox(0, 0, "100%", "100%", {
-                color: "transparent",
-                scrollY: 1,
-            });
+            // SCROLL AREA: The page (comp/scroll-area.js)
+            // WHY: page does not scroll. A ScrollArea fills the window; its content scrolls when it is taller.
+            ScrollArea({ gap: 14, padding: [16, 18], style: Theme.scrollAreaStyle() });
 
-                VGroup({
-                    width: "100%",
-                    height: "auto", // Grows with content, so the Box can scroll.
-                    align: "left top",
-                    gap: 14,
-                    padding: [16, 18],
-                });
+                initHeader();
+                initJobCard();
+                initTemperatureCard();
+                initMotionCard();
+                initFilamentCard();
+                initQueueCard();
+                initEventCard();
 
-                    initHeader();
-                    initJobCard();
-                    initTemperatureCard();
-                    initMotionCard();
-                    initFilamentCard();
-                    initQueueCard();
-                    initEventCard();
-
-                endGroup();
-
-            endBox();
+            endGroup(); // END SCROLL AREA
 
             isReady = 1;
             selectPrinter(0);
@@ -188,9 +177,7 @@
 
             const h = printer.history;
             const last = h.labels.length - 1;
-            chartTemp.whenReady(function () {
-                chartTemp.addValue(h.labels[last], [h.nozzle[last], h.bed[last]]);
-            });
+            chartTemp.addValue(h.labels[last], [h.nozzle[last], h.bed[last]]);
 
             renderLive();
 
@@ -293,6 +280,8 @@
                 return;
             }
             p.nozzle.target = p.pausedNozzleTarget || 215;
+            if (p.pausedBedTarget) p.bed.target = p.pausedBedTarget; // (the bed was cooled with "Cool down")
+            p.pausedBedTarget = 0;
             p.status = "heating";
             p.pauseReason = "";
             addEvent(p, "Info", "Resuming the print");
@@ -407,64 +396,36 @@
         const setPill = function (label, text, color) {
             label.text = text;
             label.textColor = color;
-            label.color = ChartBox.alpha(color, 0.12);
-            label.borderColor = ChartBox.alpha(color, 0.4);
+            label.color = Alpha(color, 0.12);
+            label.borderColor = Alpha(color, 0.4);
         };
 
         const createButton = function (text, onClick, params = {}) {
-            return ButtonWithIcon({
+            return SmartButton({
+                styleName: T.styleName,
                 width: params.width || "auto",
+                height: 40, // WHY: the height of the fields and the selects of the panel (SmartButton: 44)
                 labelText: text,
                 iconFile: "",
                 onClick: onClick,
-                style: {
-                    layout: { gap: 0, padding: [14, 8], align: "center center" },
-                    icon: { width: 0, height: 0 },
-                    label: { fontSize: 14, textColor: Ink(0.92) },
-                    box: { color: (params.primary) ? PRIMARY_COLOR : FIELD_COLOR, border: 1, borderColor: CARD_BORDER_COLOR, round: 8 },
-                    hover: { color: (params.primary) ? T.primaryHover : T.surface3 },
-                    active: { color: (params.primary) ? T.primaryActive : T.surface4 },
-                },
+                style: Theme.buttonStyle({ primary: params.primary }),
             });
         };
 
-        const createSlider = function (color, onDragMove, onDragEnd) {
+        // range: { minValue, maxValue, step }: the real values of the setting (no converter)
+        const createSlider = function (color, range, onMove, onMoveEnd) {
             return Slider({
                 width: 250,
-                trackHeight: 8,
-                minThumbHeight: 26,
+                styleName: T.sliderStyle,
+                minThumbHeight: 36, // WHY 36: the ring of a dragged knob (24 + 2 x 6 px) fits; the default 44 made the cards taller
                 trackColor: color,
-                trackBackgroundColor: Ink(0.1),
-                thumbColor: Ink(0.9),
+                minValue: range.minValue,
+                maxValue: range.maxValue,
+                step: range.step,
                 showValueOnSet: 0,
-                showValueOnDrag: 0, // WHY: Slider shows 0-100. The real value is shown in a label.
-                onDragMove: onDragMove,
-                onDragEnd: onDragEnd,
-            });
-        };
-
-        const createSelect = function (list, onSelect, height = 38) {
-            return TinySelect({
-                list: list,
-                height: height,
-                fontSize: 14,
-                color: FIELD_COLOR,
-                border: 1,
-                borderColor: CARD_BORDER_COLOR,
-                round: 8,
-                labelBoldFont: 0,
-                labelTextColor: Ink(0.9),
-                arrowIcon: LIB_PATH + "comp/tiny-select/arrow.svg",
-                arrowSize: 18,
-                invertIconColor: T.invertIcon,
-                listFontSize: 14,
-                listTextColor: Ink(0.85),
-                listOverTextColor: ACCENT_COLOR,
-                listBackgroundColor: FIELD_COLOR,
-                listBorderColor: Ink(0.15),
-                onSelect: function (index, id) {
-                    if (isReady && !isRendering) onSelect(index, id);
-                },
+                showValueOnDrag: 0, // WHY: the value is shown in a label.
+                onChange: function (self) { onMove(self.value); },
+                onChangeEnd: onMoveEnd,
             });
         };
 
@@ -487,9 +448,9 @@
 
                 endGroup();
 
-                printerSelect = createSelect(PRINTERS.map(function (p) { return { id: p.id, label: p.name }; }), function (index) {
+                printerSelect = Theme.createSelect(PRINTERS.map(function (p) { return { value: p.id, label: p.name }; }), function (id, index) {
                     selectPrinter(index);
-                }, 40);
+                }, { ariaLabel: "Printer" });
                 printerSelect.elem.style.alignSelf = "stretch";
 
             endGroup();
@@ -517,14 +478,8 @@
                 jobProgress = ProgressBar({
                     width: "100%",
                     valuePosition: "right",
-                    styleName: "modern",
-                    style: {
-                        track: { height: 10, color: Ink(0.08) },
-                        bar: { color: ACCENT_COLOR },
-                        successBar: { color: "#9085E9" },
-                        errorBar: { color: WARNING_COLOR },
-                        valueText: { fontSize: 14, textColor: Ink(0.9) },
-                    },
+                    styleName: T.styleName,
+                    style: Theme.progressStyle({ successColor: "#9085E9", errorColor: WARNING_COLOR, valueFontSize: 14, valueTextColor: Ink(0.9) }),
                 });
 
                 lblJobEmpty = Label({ text: "", fontSize: 13, textColor: Ink(0.5), width: "100%" });
@@ -577,7 +532,7 @@
 
             startCard("Temperatures", "Nozzle and heated bed");
 
-                // GAUGES: comp-m4/gauge.js (half arc). One for the nozzle, one for the bed.
+                // GAUGES: comp/gauge.js (half arc). One for the nozzle, one for the bed.
                 HGroup({ width: "100%", height: "auto", align: "center center", gap: 40, wrap: 1 });
                     gaugeNozzle = createHeaterGauge("Nozzle", NOZZLE_COLOR);
                     gaugeBed = createHeaterGauge("Bed", BED_COLOR);
@@ -585,39 +540,43 @@
 
                 startSpaceBetween();
                     createSmallTitle("Preset");
-                    presetSelect = createSelect(PRESETS.map(function (preset) { return { id: preset.id, label: preset.label }; }), function (index) {
+                    presetSelect = Theme.createSelect(PRESETS.map(function (preset) { return { value: preset.id, label: preset.label }; }), function (id, index) {
                         const preset = PRESETS[index];
+                        // WHY: "Cool down" during a print went on printing with a cold nozzle: the print is paused first
+                        const isPrinting = (printer.status == "printing" || printer.status == "heating");
+                        if (!preset.nozzle && isPrinting) {
+                            printer.pausedBedTarget = printer.bed.target;
+                            pausePrint(printer, "Heaters turned off");
+                        }
                         printer.nozzle.target = preset.nozzle;
                         printer.bed.target = preset.bed;
                         addEvent(printer, "Info", (preset.nozzle) ? "Targets set: " + preset.nozzle + " / " + preset.bed + " °C (" + preset.id.toUpperCase() + ")" : "Heaters turned off (cool down)");
                         renderLive();
-                    });
+                    }, { height: 38, ariaLabel: "Preset" });
                 endGroup();
 
                 lblTempInfo = Label({ text: "", fontSize: 12, textColor: Ink(0.45), width: "100%" });
 
-                chartTemp = ChartBox({
+                chartTemp = GraphBox({
                     width: "100%",
                     height: 200,
                     type: "line",
                     theme: T.chartTheme,
                     legend: "top",
                     beginAtZero: 1,
+                    softMaxValue: 260,
                     maxCount: CHART_COUNT,
-                    animated: 0,
+                    curve: "smooth",
+                    showPoints: 0,
+                    maxLabels: 4,
                     labels: [],
                     datasets: [
-                        { label: "Nozzle", data: [], borderColor: NOZZLE_COLOR, tension: 0.3 },
-                        { label: "Bed", data: [], borderColor: BED_COLOR, tension: 0.3, fill: "origin", backgroundColor: ChartBox.gradient("rgba(57, 135, 229, 0.25)", "rgba(57, 135, 229, 0)") },
+                        { label: "Nozzle", data: [], color: NOZZLE_COLOR },
+                        { label: "Bed", data: [], color: BED_COLOR, fill: "gradient" },
                     ],
                     formatValue: function (value) { return value + " °C"; },
-                    options: {
-                        elements: { point: { radius: 0 } },
-                        scales: { x: { ticks: { maxTicksLimit: 4 } }, y: { suggestedMax: 260 } },
-                    },
                     style: {
                         box: { color: T.surfaceDeep, border: 1, borderColor: Ink(0.06), round: 10, padding: 10 },
-                        chart: { colors: [NOZZLE_COLOR, BED_COLOR] },
                     },
                 });
 
@@ -636,10 +595,10 @@
                         lblSpeed = Label({ text: "", fontSize: 15, textColor: Ink(0.95) });
                         that.elem.style.fontFamily = "opensans-bold";
                     endGroup();
-                    sliderSpeed = createSlider(ACCENT_COLOR,
-                        function (value) { lblSpeed.text = sliderToSpeed(value) + "%"; },
+                    sliderSpeed = createSlider(ACCENT_COLOR, { minValue: 50, maxValue: 200, step: 10 },
+                        function (value) { lblSpeed.text = value + "%"; },
                         function () {
-                            const speed = sliderToSpeed(sliderSpeed.getValue());
+                            const speed = sliderSpeed.getValue();
                             if (speed == printer.speed) return;
                             printer.speed = speed;
                             addEvent(printer, "Info", "Print speed set to " + speed + "%");
@@ -655,10 +614,10 @@
                         lblFan = Label({ text: "", fontSize: 15, textColor: Ink(0.95) });
                         that.elem.style.fontFamily = "opensans-bold";
                     endGroup();
-                    sliderFan = createSlider(BED_COLOR,
-                        function (value) { lblFan.text = Math.round(value) + "%"; },
+                    sliderFan = createSlider(BED_COLOR, { minValue: 0, maxValue: 100, step: 1 },
+                        function (value) { lblFan.text = value + "%"; },
                         function () {
-                            const fan = Math.round(sliderFan.getValue());
+                            const fan = sliderFan.getValue();
                             if (fan == printer.fan) return;
                             printer.fan = fan;
                             addEvent(printer, "Info", "Fan speed set to " + fan + "%");
@@ -768,13 +727,11 @@
 
                     btnLoad = createButton("Load New Spool", function () {
                         const p = printer;
-                        Dialog({
-                            icon: ASSETS + "maybe.png",
-                            title: "Load New Spool",
-                            desc: "Put a new 1 kg spool of <b>" + p.filament.material + "</b> on the holder. The printer heats the nozzle and pulls the filament in.",
-                            confirmButtonText: "Filament Is Loaded",
-                            confirmButtonColor: PRIMARY_COLOR,
-                            callback: function (isConfirmed) {
+                        Theme.confirm({
+                            titleText: "Load New Spool",
+                            messageText: "Put a new 1 kg spool of <b>" + p.filament.material + "</b> on the holder. The printer heats the nozzle and pulls the filament in.",
+                            confirmText: "Filament Is Loaded",
+                            onAnswer: function (isConfirmed) {
                                 if (!isConfirmed) return;
                                 p.filament.leftG = p.filament.spoolG;
                                 addEvent(p, "Success", "New " + p.filament.material + " spool loaded (" + p.filament.spoolG + " g)");
@@ -869,7 +826,7 @@
 
             }
 
-            const bed = "<rect x='50' y='" + bedY + "' width='" + (W - 100) + "' height='10' rx='3' fill='" + ((p.bed.temp > 40) ? ChartBox.alpha(BED_COLOR, 0.55) : T.surface4) + "'/>" +
+            const bed = "<rect x='50' y='" + bedY + "' width='" + (W - 100) + "' height='10' rx='3' fill='" + ((p.bed.temp > 40) ? Alpha(BED_COLOR, 0.55) : T.surface4) + "'/>" +
                 "<rect x='40' y='" + (bedY + 10) + "' width='" + (W - 80) + "' height='6' rx='2' fill='#2A2A28'/>";
 
             return "<svg viewBox='0 0 " + W + " " + H + "' style='display:block; width:100%; height:auto; opacity:" + light + "; transition: opacity 0.4s'>" +
@@ -892,7 +849,7 @@
             const gauge = Gauge({
                 width: 190,
                 height: 125,
-                styleName: T.compStyle,
+                styleName: T.styleName,
                 startAngle: -90, // The arc opens upwards.
                 sweepAngle: 180,
                 radius: 58,
@@ -902,12 +859,12 @@
                 markerValue: 0, // The target.
                 valueSuffix: "°",
                 titleText: titleText,
-                style: {
+                style: Theme.gaugeStyle({
                     bar: { color: color, width: 10 },
                     track: { width: 10 },
                     value: { fontSize: 26 },
                     sub: { fontSize: 12 },
-                },
+                }),
             });
             // WHY: A fixed width keeps the two gauges next to each other, as they were in the
             //      single SVG before. The group centers them and wraps on a narrow card.
@@ -931,16 +888,6 @@
                 [0, 120, 240].map(function (a) { const rad = a * Math.PI / 180; return "<circle cx='" + (55 + Math.cos(rad) * 14).toFixed(1) + "' cy='" + (55 + Math.sin(rad) * 14).toFixed(1) + "' r='3' fill='" + PAGE_COLOR + "'/>"; }).join("") +
                 "<text x='55' y='104' text-anchor='middle' style='fill:" + Ink(0.95) + "; font-size:0px'></text>" +
                 "</svg>";
-        };
-
-        // *** VALUE CONVERTERS:
-
-        const sliderToSpeed = function (value) {
-            return Math.round((50 + value * 1.5) / 10) * 10; // 50% - 200%
-        };
-
-        const speedToSlider = function (speed) {
-            return (speed - 50) / 1.5;
         };
 
         // *** ACTIONS:
@@ -968,13 +915,11 @@
                 return;
             }
             if (p.filament.leftG < job.grams) {
-                Dialog({
-                    icon: ASSETS + "warning.png",
-                    title: "Not Enough Filament",
-                    desc: "<b>" + escapeHtml(job.file) + "</b> needs " + job.grams + " g, but " + Math.round(p.filament.leftG) + " g is left. The print will pause when the filament ends.",
-                    confirmButtonText: "Start Anyway",
-                    confirmButtonColor: WARNING_COLOR,
-                    callback: function (isConfirmed) {
+                Theme.confirm({
+                    titleText: "Not Enough Filament",
+                    messageText: "<b>" + escapeHtml(job.file) + "</b> needs " + job.grams + " g, but " + Math.round(p.filament.leftG) + " g is left. The print will pause when the filament ends.",
+                    confirmText: "Start Anyway",
+                    onAnswer: function (isConfirmed) {
                         if (!isConfirmed) return;
                         p.queue.shift();
                         startJob(p, job);
@@ -994,13 +939,11 @@
 
             printer = PRINTERS[index];
 
-            chartTemp.whenReady(function () {
-                const h = printer.history;
-                chartTemp.data.labels = h.labels.slice();
-                chartTemp.data.datasets[0].data = h.nozzle.slice();
-                chartTemp.data.datasets[1].data = h.bed.slice();
-                chartTemp.update("none");
-            });
+            const h = printer.history;
+            chartTemp.data.labels = h.labels.slice();
+            chartTemp.data.datasets[0].data = h.nozzle.slice();
+            chartTemp.data.datasets[1].data = h.bed.slice();
+            chartTemp.update();
 
             renderAll();
 
@@ -1065,7 +1008,7 @@
             grpJob.lblRight.text = (job) ? Math.floor(job.done / job.minutes * 100) + "%" : "";
 
             btnPause.visible = (job) ? 1 : 0;
-            btnPause.setText((p.status == "paused") ? "Resume" : (p.status == "done") ? "Clear the Bed" : "Pause");
+            btnPause.setLabelText((p.status == "paused") ? "Resume" : (p.status == "done") ? "Clear the Bed" : "Pause");
             btnCancel.visible = (job && p.status != "done") ? 1 : 0;
             btnStartNext.visible = (!job && p.queue.length) ? 1 : 0;
 
@@ -1143,15 +1086,14 @@
             const p = printer;
             isRendering = 1;
 
-            if (sliderToSpeed(sliderSpeed.getValue()) != p.speed) sliderSpeed.setValue(speedToSlider(p.speed));
-            if (Math.round(sliderFan.getValue()) != p.fan) sliderFan.setValue(p.fan);
+            if (sliderSpeed.getValue() != p.speed) sliderSpeed.setValue(p.speed);
+            if (sliderFan.getValue() != p.fan) sliderFan.setValue(p.fan);
             if (toggleLights.value !== p.lights) toggleLights.setValue(p.lights);
 
             const presetIndex = PRESETS.findIndex(function (preset) { return preset.nozzle == p.nozzle.target && preset.bed == p.bed.target; });
-            if (presetIndex >= 0 && presetIndex != presetSelect.selectedIndex) presetSelect.setSelectedIndex(presetIndex);
+            if (presetIndex >= 0) presetSelect.setValue(PRESETS[presetIndex].id, 1);
 
-            const index = PRINTERS.indexOf(p);
-            if (printerSelect.selectedIndex != index) printerSelect.setSelectedIndex(index);
+            printerSelect.setValue(p.id, 1);
 
             isRendering = 0;
 

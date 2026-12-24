@@ -8,24 +8,26 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- , user-scalable=no -->
 
         <!-- LIBRARY FILES -->
-        <link rel="preload" href="../basic/font/open-sans/OpenSans-Regular.ttf" as="font" crossorigin="anonymous">
+        <link rel="preload" href="../basic/font/open-sans/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
         <link rel="stylesheet" type="text/css" href="../basic/basic.min.css">
         <script src="../basic/basic.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../basic/scroll-bar.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../common/theme.min.js" type="text/javascript" charset="utf-8"></script>
 
         <!-- COMPONENTS -->
-        <script src="../comp/tiny-select.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/select-box.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/tiny-table.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/slider.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/smart-button.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/dialog.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="../comp/button-with-icon.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/check-box.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/radio-button.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/hold-to-confirm-button.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/spark-line-box.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="../comp/chart-box.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/graph-box.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/context-menu.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="../comp/select-date.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/date-picker.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/scroll-area.min.js" type="text/javascript" charset="utf-8"></script>
 
         <!--
 
@@ -60,7 +62,7 @@
         const ERROR_COLOR = T.danger;
 
         // One color for each car, used everywhere (shaft, charts, badges).
-        const FLEET_COLORS = { A: T.accent, B: T.info, C: "#9085E9" };
+        const FLEET_COLORS = { A: T.accent, B: T.accent2, C: "#9085E9" };
 
         // Floors from the bottom to the top. "L": Lobby (ground floor).
         const FLOORS = ["B1", "L", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
@@ -158,37 +160,27 @@
 
             page.color = PAGE_COLOR;
 
-            for (let i = 0; i < HISTORY_COUNT; i++) {
-                CARS.forEach(function (c) { pushHistory(c); });
+            // WHY the dates: The first values are made in one moment, and every label of the chart said the same time.
+            const now = Date.now();
+            for (let i = HISTORY_COUNT - 1; i >= 0; i--) {
+                const date = new Date(now - i * 1000);
+                CARS.forEach(function (c) { pushHistory(c, date); });
             }
             CARS.forEach(function (c) { addEvent(c, "Info", "Connected (" + c.serial + ")"); });
 
-            // BOX: Full screen scrollable container
-            // WHY: page does not scroll. Scrollable content must be inside a Box with scrollY: 1.
-            startBox(0, 0, "100%", "100%", {
-                color: "transparent",
-                scrollY: 1,
-            });
+            // SCROLL AREA: The page (comp/scroll-area.js)
+            // WHY: page does not scroll. A ScrollArea fills the window; its content scrolls when it is taller.
+            ScrollArea({ gap: 16, padding: 24, style: Theme.scrollAreaStyle() });
 
-                VGroup({
-                    width: "100%",
-                    height: "auto", // Grows with content, so the Box can scroll.
-                    align: "left top",
-                    gap: 16,
-                    padding: 24,
-                });
+                initHeader();
+                initAlert();
+                initHeroRow();
+                initKpiRow();
+                initChartRow();
+                initControlRow();
+                initBottomRow();
 
-                    initHeader();
-                    initAlert();
-                    initHeroRow();
-                    initKpiRow();
-                    initChartRow();
-                    initControlRow();
-                    initBottomRow();
-
-                endGroup();
-
-            endBox();
+            endGroup(); // END SCROLL AREA
 
             // WHY: Bar count was calculated with the default width (before flex).
             kpiBoxList.forEach(function (kpiBox) { kpiBox.refresh(); });
@@ -246,7 +238,8 @@
             c.status = "doors";
 
             // Passengers board / alight.
-            const delta = random(-350, 420);
+            // WHY even: random(-350, 420) gave +35 kg a stop on average; in minutes every car was overloaded and stuck open
+            const delta = random(-400, 400);
             c.load = Math.max(0, Math.min(c.capacity * 1.35, c.load + delta));
             c.overloaded = (c.load > c.capacity) ? 1 : 0;
 
@@ -262,12 +255,21 @@
 
         };
 
+        const OFF_STEP_MIN = 60; // kg a tick that step off an overloaded car
+        const OFF_STEP_MAX = 120;
+
         const handleDoors = function (c) {
 
             if (c.doorState === "opening") {
                 c.doorState = "open";
             } else if (c.doorState === "open") {
-                if (c.overloaded) return; // Stuck open until "Force Close" or the load goes down.
+                if (c.overloaded) {
+                    // Open until "Force Close" or the load goes down: some passengers step off
+                    // WHY: nothing lowered the load before, so the car stayed open for ever
+                    c.load = Math.max(0, c.load - random(OFF_STEP_MIN, OFF_STEP_MAX));
+                    c.overloaded = (c.load > c.capacity) ? 1 : 0;
+                    return;
+                }
                 if (c.doorTimer < 0) return; // Held open (Independent / emergency). Manual close only.
                 c.doorTimer--;
                 if (c.doorTimer <= 0) c.doorState = "closing";
@@ -369,9 +371,9 @@
 
         };
 
-        const pushHistory = function (c) {
+        const pushHistory = function (c, date = new Date()) {
             const h = c.history;
-            h.labels.push(new Date().toLocaleTimeString("en-GB"));
+            h.labels.push(date.toLocaleTimeString("en-GB"));
             h.floor.push(round2(c.floorPos));
             if (h.labels.length > HISTORY_COUNT) { h.labels.shift(); h.floor.shift(); }
         };
@@ -515,8 +517,8 @@
         const setPill = function (label, text, color) {
             label.text = text;
             label.textColor = color;
-            label.color = ChartBox.alpha(color, 0.12);
-            label.borderColor = ChartBox.alpha(color, 0.4);
+            label.color = Alpha(color, 0.12);
+            label.borderColor = Alpha(color, 0.4);
         };
 
         const createInfoLine = function (title, first) {
@@ -531,36 +533,32 @@
         };
 
         const createButton = function (text, iconFile, onClick, params = {}) {
-            const btn = ButtonWithIcon({
+            const btn = SmartButton({
+                styleName: T.styleName,
                 width: params.width || "auto",
+                height: 40, // WHY: the height of the fields and the selects of the panel (SmartButton: 44)
                 labelText: text,
                 iconFile: (iconFile) ? ASSETS + iconFile : "",
                 onClick: onClick,
-                style: {
-                    layout: { gap: 10, padding: [14, 8], align: "center center" },
-                    icon: { width: 18, height: 18 },
-                    label: { fontSize: 14, textColor: Ink(0.9) },
-                    box: { color: params.color || FIELD_COLOR, border: 1, borderColor: CARD_BORDER_COLOR, round: 8 },
-                    hover: { color: params.hoverColor || T.surface3 },
-                    active: { color: params.activeColor || T.surface4 },
-                },
+                style: Theme.buttonStyle({ color: params.color, hoverColor: params.hoverColor, gap: 10, textColor: Ink(0.9) }),
             });
-            if (btn.icon) btn.icon.elem.style.filter = T.iconFilter; // WHY: Panel icons are black.
             return btn;
         };
 
-        const createSlider = function (color, onDragMove, onDragEnd) {
+        // range: { minValue, maxValue, step }: the real values of the setting (no converter)
+        const createSlider = function (color, range, onMove, onMoveEnd) {
             return Slider({
                 width: 250,
-                trackHeight: 8,
-                minThumbHeight: 26,
+                styleName: T.sliderStyle,
+                minThumbHeight: 36, // WHY 36: the ring of a dragged knob (24 + 2 x 6 px) fits; the default 44 made the cards taller
                 trackColor: color,
-                trackBackgroundColor: Ink(0.1),
-                thumbColor: Ink(0.9),
+                minValue: range.minValue,
+                maxValue: range.maxValue,
+                step: range.step,
                 showValueOnSet: 0,
-                showValueOnDrag: 0, // WHY: Slider shows 0-100. The real value is shown in a label.
-                onDragMove: onDragMove,
-                onDragEnd: onDragEnd,
+                showValueOnDrag: 0, // WHY: the value is shown in a label.
+                onChange: function (self) { onMove(self.value); },
+                onChangeEnd: onMoveEnd,
             });
         };
 
@@ -581,7 +579,7 @@
             label: { fontSize: 13, textColor: Ink(0.75) },
         };
 
-        // Dark style for SelectDate
+        // Dark style for DatePicker
         const PICKER_STYLE = {
             field: { color: FIELD_COLOR, border: 1, borderColor: CARD_BORDER_COLOR, round: 8 },
             fieldHover: { borderColor: Ink(0.3) },
@@ -608,35 +606,19 @@
             that.elem.style.flexWrap = "wrap";
 
                 HGroup({ width: "auto", height: "auto", align: "left center", gap: 20 });
+                that.css = { maxWidth: "100%", minWidth: "0px", flexShrink: "1" }; // WHY: "auto" grows with its content, out of the screen of a phone
                 that.elem.style.flexWrap = "wrap";
 
                     VGroup({ width: "auto", height: "auto", align: "left top", gap: 0 });
+                    that.css = { maxWidth: "100%", minWidth: "0px", flexShrink: "1" }; // WHY: "auto" grows with its content, out of the screen of a phone
                         Label({ text: "Elevator Fleet", fontSize: 26, textColor: Ink(0.95) });
                         that.elem.style.fontFamily = "opensans-bold";
                         lblBuilding = Label({ text: "", fontSize: 14, textColor: Ink(0.5) });
                     endGroup();
 
-                    carSelect = TinySelect({
-                        title: "Car",
-                        list: CARS.map(function (c) { return { id: c.id, label: c.name }; }),
-                        height: 40,
-                        fontSize: 15,
-                        color: CARD_COLOR,
-                        border: 1,
-                        borderColor: CARD_BORDER_COLOR,
-                        round: 8,
-                        labelTextColor: Ink(0.95),
-                        arrowIcon: LIB_PATH + "comp/tiny-select/arrow.svg",
-                        arrowSize: 20,
-                        invertIconColor: T.invertIcon,
-                        listFontSize: 15,
-                        listTextColor: Ink(0.85),
-                        listOverTextColor: ACCENT_COLOR,
-                        listBackgroundColor: FIELD_COLOR,
-                        listBorderColor: Ink(0.15),
-                        onSelect: function (index) { if (isReady) selectCar(index); },
-                    });
-                    carSelect.lblTitle.textColor = Ink(0.5);
+                    carSelect = Theme.createSelect(CARS.map(function (c) { return { value: c.id, label: c.name }; }), function (id, index) {
+                        selectCar(index);
+                    }, { titleText: "Car", color: CARD_COLOR, fontSize: 15, arrowSize: 20 });
 
                     lblStatus = Label({ text: "", fontSize: 13, round: 100, border: 1, padding: [12, 4] });
                     lblStatus.elem.style.whiteSpace = "nowrap";
@@ -644,8 +626,10 @@
                 endGroup();
 
                 HGroup({ width: "auto", height: "auto", align: "right center", gap: 10 });
+                that.css = { maxWidth: "100%", minWidth: "0px", flexShrink: "1" }; // WHY: "auto" grows with its content, out of the screen of a phone
 
                     const btnMore = createButton("More", "top-bar/apps.png", function () { });
+                    btnMore.css = { flexShrink: "0" }; // WHY: The texts wrap on a phone, not this button
 
                     moreMenu = ContextMenu({
                         items: [
@@ -744,7 +728,7 @@
                 KPI_LIST.forEach(function (kpi) {
                     const kpiBox = SparkLineBox({
                         height: 100,
-                        title: kpi.title,
+                        titleText: kpi.title,
                         valueText: "",
                         iconFile: ASSETS + kpi.iconFile,
                         lineColor: kpi.lineColor,
@@ -773,44 +757,44 @@
 
             startRow();
 
-                chartPosition = ChartBox({
+                chartPosition = GraphBox({
                     height: 320,
                     type: "line",
                     theme: T.chartTheme,
-                    title: "Car Position",
-                    subtitle: "Live, last " + CHART_COUNT + " seconds",
+                    titleText: "Car Position",
+                    subtitleText: "Live, last " + CHART_COUNT + " seconds",
                     maxCount: CHART_COUNT,
                     beginAtZero: 0,
-                    animated: 0,
+                    minValue: 0,
+                    maxValue: TOP_INDEX,
+                    valueStep: 1, // WHY: Every floor has its own line and its own name.
+                    curve: "smooth",
+                    showPoints: 0,
+                    maxLabels: 6,
                     labels: [],
-                    datasets: [{ label: "Floor", data: [], fill: "start", tension: 0.2, backgroundColor: ChartBox.gradient("rgba(101, 162, 147, 0.3)", "rgba(101, 162, 147, 0)") }],
+                    datasets: [{ label: "Floor", data: [], fill: "gradient", fillTo: "start" }],
                     formatValue: function (value) { return FLOORS[Math.round(value)] || value; },
-                    options: {
-                        elements: { point: { radius: 0 } },
-                        scales: { x: { ticks: { maxTicksLimit: 6 } }, y: { min: 0, max: TOP_INDEX, ticks: { stepSize: 1, autoSkip: false, callback: function (value) { return FLOORS[value] || ""; } } } },
-                    },
                     style: {
                         box: { color: CARD_COLOR, borderColor: CARD_BORDER_COLOR, round: 12, padding: 16 },
-                        chart: { colors: [ACCENT_COLOR] },
+                        colors: { colors: [ACCENT_COLOR] },
                     },
                 });
                 setFlex(chartPosition, "2 1 520px");
                 chartPosition.elem.style.height = "auto";
                 chartPosition.elem.style.minHeight = "320px";
 
-                chartStops = ChartBox({
+                chartStops = GraphBox({
                     height: 320,
                     type: "bar",
                     theme: T.chartTheme,
-                    title: "Stops by Floor Today",
-                    subtitle: "Whole fleet",
+                    titleText: "Stops by Floor Today",
+                    subtitleText: "Whole fleet",
                     horizontal: 1,
-                    beginAtZero: 1,
                     labels: FLOORS.slice(),
                     values: fleet.stopsByFloorToday.slice(),
                     style: {
                         box: { color: CARD_COLOR, borderColor: CARD_BORDER_COLOR, round: 12, padding: 16 },
-                        chart: { colors: [T.info] },
+                        colors: { colors: [T.info] },
                     },
                 });
                 setFlex(chartStops, "1 1 260px");
@@ -828,12 +812,16 @@
 
                     VGroup({ width: "100%", height: "auto", align: "left top", gap: 10 });
                         MODES.forEach(function (mode) {
-                            RadioButton({
+                            const radio = RadioButton({
                                 group: "carMode", value: mode.value,
                                 labelText: mode.text + "<br><span style='color:" + Ink(0.4) + "; font-size: 12px'>" + mode.desc + "</span>",
+                                allowHtml: 1,
                                 style: DARK_RADIO_STYLE,
                                 onChange: function (self) { onModeChange(self.value); },
                             });
+                            // WHY: A long description was cut by the card, on a desktop too
+                            radio.css = { maxWidth: "100%" };
+                            radio.label.css.whiteSpace = "normal";
                         });
                     endGroup();
 
@@ -847,10 +835,10 @@
                             lblHold = Label({ text: "", fontSize: 15, textColor: Ink(0.95) });
                             that.elem.style.fontFamily = "opensans-bold";
                         endGroup();
-                        sliderHold = createSlider(WARNING_COLOR,
-                            function (value) { lblHold.text = sliderToHold(value) + " s"; },
+                        sliderHold = createSlider(WARNING_COLOR, { minValue: 2, maxValue: 10, step: 1 },
+                            function (value) { lblHold.text = value + " s"; },
                             function () {
-                                const hold = sliderToHold(sliderHold.getValue());
+                                const hold = sliderHold.getValue();
                                 if (hold === fleet.doorHoldTicks) return;
                                 fleet.doorHoldTicks = hold;
                                 addEvent(car, "Info", "Door hold time set to " + hold + " s");
@@ -1002,7 +990,7 @@
                 return "<g id='car-" + key + "' class='car' style='transform: translate(" + LANE_X[key] + "px, " + SHAFT_BOTTOM + "px); transition: transform 0.9s linear'>" +
                     "<text id='dir-" + key + "' y='-34' text-anchor='middle' class='t-dir' style='opacity:0'></text>" +
                     "<circle id='status-" + key + "' cx='0' cy='-22' r='5' fill='" + Ink(0.3) + "' stroke='" + Black(0.3) + "'/>" +
-                    "<rect x='-38' y='-15' width='76' height='30' rx='7' fill='" + ChartBox.alpha(color, 0.16) + "' stroke='" + color + "' stroke-width='2'/>" +
+                    "<rect x='-38' y='-15' width='76' height='30' rx='7' fill='" + Alpha(color, 0.16) + "' stroke='" + color + "' stroke-width='2'/>" +
                     "<g style='clip-path: inset(2px round 5px)'>" +
                     "<rect id='glow-" + key + "' x='-20' y='-13' width='40' height='26' fill='" + WARNING_COLOR + "' style='opacity:0; transition: opacity 0.4s'/>" +
                     "<rect id='door-l-" + key + "' x='-20' y='-13' width='20' height='26' fill='" + Ink(0.35) + "' style='transition: transform 0.5s'/>" +
@@ -1042,16 +1030,6 @@
                 "</svg>";
         };
 
-        // *** VALUE CONVERTERS:
-
-        const sliderToHold = function (value) {
-            return Math.round(2 + value / 100 * 8); // 2 - 10 seconds
-        };
-
-        const holdToSlider = function (hold) {
-            return (hold - 2) / 8 * 100;
-        };
-
         // *** ACTIONS:
 
         const onModeChange = function (value) {
@@ -1060,13 +1038,11 @@
 
             if (value === "outOfService") {
                 const previousMode = car.mode;
-                Dialog({
-                    icon: ASSETS + "warning.png",
-                    title: "Take Out of Service",
-                    desc: "<b>" + car.name + "</b> will stop answering calls. Any of its pending stops go back to the fleet.",
-                    confirmButtonText: "Take Out of Service",
-                    confirmButtonColor: ERROR_COLOR,
-                    callback: function (isConfirmed) {
+                Theme.confirm({
+                    titleText: "Take Out of Service",
+                    messageText: "<b>" + car.name + "</b> will stop answering calls. Any of its pending stops go back to the fleet.",
+                    confirmText: "Take Out of Service",
+                    onAnswer: function (isConfirmed) {
                         if (!car) return;
                         if (isConfirmed) {
                             setCarMode(car, "outOfService");
@@ -1128,13 +1104,11 @@
         const onMoreMenuClick = function (key) {
             switch (key) {
                 case "recall":
-                    Dialog({
-                        icon: ASSETS + "warning.png",
-                        title: "Test an Emergency Recall",
-                        desc: "All cars head to the Lobby and hold their doors open. Hall calls are ignored until it is reset.",
-                        confirmButtonText: "Start Recall",
-                        confirmButtonColor: ERROR_COLOR,
-                        callback: function (isConfirmed) { if (isConfirmed) setGridEmergency(1); },
+                    Theme.confirm({
+                        titleText: "Test an Emergency Recall",
+                        messageText: "All cars head to the Lobby and hold their doors open. Hall calls are ignored until it is reset.",
+                        confirmText: "Start Recall",
+                        onAnswer: function (isConfirmed) { if (isConfirmed) setGridEmergency(1); },
                     });
                     break;
                 case "reset":
@@ -1177,13 +1151,10 @@
 
             car = CARS[index];
 
-            chartPosition.whenReady(function () {
-                chartPosition.data.labels = car.history.labels.slice();
-                chartPosition.data.datasets[0].data = car.history.floor.slice();
-                chartPosition.update("none");
-                chartPosition.data.datasets[0].borderColor = FLEET_COLORS[car.key];
-                chartPosition.update("none");
-            });
+            chartPosition.data.labels = car.history.labels.slice();
+            chartPosition.data.datasets[0].data = car.history.floor.slice();
+            chartPosition.data.datasets[0].color = FLEET_COLORS[car.key];
+            chartPosition.update();
 
             renderAll();
 
@@ -1329,10 +1300,8 @@
             kpiBoxList[1].setValues(h.wait);
             kpiBoxList[2].setValues(h.doors);
             kpiBoxList[3].setValues(h.faults);
-            chartStops.whenReady(function () {
-                chartStops.data.datasets[0].data = fleet.stopsByFloorToday.slice();
-                chartStops.update("none");
-            });
+            chartStops.data.datasets[0].data = fleet.stopsByFloorToday.slice();
+            chartStops.update();
         };
 
         const renderControls = function () {
@@ -1346,7 +1315,7 @@
             };
             lblModeInfo.text = info[car.mode];
             lblHold.text = fleet.doorHoldTicks + " s";
-            if (sliderToHold(sliderHold.getValue()) !== fleet.doorHoldTicks) sliderHold.setValue(holdToSlider(fleet.doorHoldTicks));
+            if (sliderHold.getValue() !== fleet.doorHoldTicks) sliderHold.setValue(fleet.doorHoldTicks);
             isRendering = 0;
         };
 
@@ -1427,7 +1396,7 @@
                 that.elem.style.borderTop = "1px solid " + Ink(0.06);
                 that.elem.style.justifyContent = "space-between";
                     Label({ text: "Next inspection", fontSize: 14, textColor: Ink(0.5) });
-                    selectNextInspection = SelectDate({
+                    selectNextInspection = DatePicker({
                         width: 150, height: 36, format: "DD MMM YYYY",
                         date: c.inspection.next, minDate: new Date(),
                         showClearButton: 0, style: PICKER_STYLE,
@@ -1456,28 +1425,18 @@
             const previous = getDefaultContainerBox();
             setDefaultContainerBox(grpEventHost);
                 grpEventHost.table = TinyTable({
-                    columnHeaders: ["TIME", "LEVEL", "MESSAGE"],
-                    columnWidths: ["18%", "18%", "63%"],
-                    dataRows: car.events.slice(0, 10).map(function (e) { return [e.time, e.level, e.message]; }),
-                    headerBackgroundColor: FIELD_COLOR,
-                    headerTextColor: Ink(0.6),
-                    headerBorderColor: FIELD_COLOR,
-                    headerFontSize: 12,
-                    borderWidth: 1,
-                    borderRadius: 8,
-                    borderColor: CARD_BORDER_COLOR,
-                    bodyBackgroundColor: CARD_COLOR,
-                    cellFontSize: 13,
-                    cellTextColor: Ink(0.8),
-                    rowHoverBackgroundColor: Ink(0.05),
-                    rowHoverBorderColor: Ink(0.1),
-                    onCellRender: function (cell) {
-                        if (cell.index === 0) cell.textColor = Ink(0.5);
-                        if (cell.index === 1) cell.textColor = LEVEL_COLORS[cell.text] || Ink(0.8);
+                    columns: Theme.tableColumns(["TIME", "LEVEL", "MESSAGE"], ["18%", "18%", "63%"]),
+                    rows: car.events.slice(0, 10).map(function (e) { return [e.time, e.level, e.message]; }),
+                    allowHtml: 1, // (the texts are made by the panel, user texts are escaped)
+                    style: Theme.tableStyle({ headerColor: FIELD_COLOR, bodyColor: CARD_COLOR, borderColor: CARD_BORDER_COLOR, fontSize: 13 }),
+                    onCellCreate: function (cell) {
+                        if (cell.columnIndex === 0) cell.label.textColor = Ink(0.5);
+                        if (cell.columnIndex === 1) cell.label.textColor = LEVEL_COLORS[cell.value] || Ink(0.8);
                     },
                 });
-                grpEventHost.table.width = "100%";
+                Theme.fillTableWidth(grpEventHost.table);
                 grpEventHost.table.elem.style.minWidth = "420px";
+                grpEventHost.scrollX = 1; // WHY: a phone is narrower than the table
             setDefaultContainerBox(previous);
         };
 

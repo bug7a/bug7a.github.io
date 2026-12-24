@@ -8,28 +8,29 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- , user-scalable=no -->
 
         <!-- LIBRARY FILES -->
-        <link rel="preload" href="../basic/font/open-sans/OpenSans-Regular.ttf" as="font" crossorigin="anonymous">
+        <link rel="preload" href="../basic/font/open-sans/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
         <link rel="stylesheet" type="text/css" href="../basic/basic.min.css">
         <script src="../basic/basic.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../basic/scroll-bar.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../common/theme.min.js" type="text/javascript" charset="utf-8"></script>
 
         <!-- COMPONENTS -->
-        <script src="../comp/tiny-select.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/select-box.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/tiny-table.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/toggle.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/slider.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/smart-button.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/dialog.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="../comp/button-with-icon.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/check-box.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/radio-button.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/hold-to-confirm-button.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/progress-bar.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/spark-line-box.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="../comp/chart-box.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/graph-box.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="../comp/context-menu.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="../comp/select-time.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="../comp/select-date.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/time-picker.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/date-picker.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../comp/scroll-area.min.js" type="text/javascript" charset="utf-8"></script>
 
         <!--
 
@@ -153,7 +154,7 @@
         let mapBox, map = {};
         let zoneInfo = {};
         let kpiBoxList = [];
-        let chartClimate, chartRuntime;
+        let chartTemperature, chartMoisture, chartRuntime;
         let lblModeInfo, setpointSliders = {}, setpointLabels = {};
         let actuatorToggles = {}, actuatorStates = {}, lblVent, sliderVent;
         let selectLightFrom, selectLightTo, lblIrrigation, sliderIrrigation, chkRain, lblNutrients, btnDoseAcid, btnDoseNutrient;
@@ -175,32 +176,19 @@
             simMinute = START_MINUTE;
             ZONES.forEach(function (z) { addEvent(z, "Info", "Connected to the zone controller"); });
 
-            // BOX: Full screen scrollable container
-            // WHY: page does not scroll. Scrollable content must be inside a Box with scrollY: 1.
-            startBox(0, 0, "100%", "100%", {
-                color: "transparent",
-                scrollY: 1,
-            });
+            // SCROLL AREA: The page (comp/scroll-area.js)
+            // WHY: page does not scroll. A ScrollArea fills the window; its content scrolls when it is taller.
+            ScrollArea({ gap: 16, padding: 24, style: Theme.scrollAreaStyle() });
 
-                VGroup({
-                    width: "100%",
-                    height: "auto", // Grows with content, so the Box can scroll.
-                    align: "left top",
-                    gap: 16,
-                    padding: 24,
-                });
+                initHeader();
+                initAlert();
+                initHeroRow();
+                initKpiRow();
+                initChartRow();
+                initControlRow();
+                initBottomRow();
 
-                    initHeader();
-                    initAlert();
-                    initHeroRow();
-                    initKpiRow();
-                    initChartRow();
-                    initControlRow();
-                    initBottomRow();
-
-                endGroup();
-
-            endBox();
+            endGroup(); // END SCROLL AREA
 
             // WHY: Bar count was calculated with the default width (before flex).
             kpiBoxList.forEach(function (kpiBox) { kpiBox.refresh(); });
@@ -486,8 +474,8 @@
         const setPill = function (label, text, color) {
             label.text = text;
             label.textColor = color;
-            label.color = ChartBox.alpha(color, 0.12);
-            label.borderColor = ChartBox.alpha(color, 0.4);
+            label.color = Alpha(color, 0.12);
+            label.borderColor = Alpha(color, 0.4);
         };
 
         const createInfoLine = function (title, first) {
@@ -502,36 +490,32 @@
         };
 
         const createButton = function (text, iconFile, onClick, params = {}) {
-            const btn = ButtonWithIcon({
+            const btn = SmartButton({
+                styleName: T.styleName,
                 width: params.width || "auto",
+                height: 40, // WHY: the height of the fields and the selects of the panel (SmartButton: 44)
                 labelText: text,
                 iconFile: (iconFile) ? ASSETS + iconFile : "",
                 onClick: onClick,
-                style: {
-                    layout: { gap: 10, padding: [14, 8], align: "center center" },
-                    icon: { width: 18, height: 18 },
-                    label: { fontSize: 14, textColor: Ink(0.9) },
-                    box: { color: params.color || FIELD_COLOR, border: 1, borderColor: CARD_BORDER_COLOR, round: 8 },
-                    hover: { color: params.hoverColor || T.surface3 },
-                    active: { color: params.activeColor || T.surface4 },
-                },
+                style: Theme.buttonStyle({ color: params.color, hoverColor: params.hoverColor, gap: 10, textColor: Ink(0.9) }),
             });
-            if (btn.icon) btn.icon.elem.style.filter = T.iconFilter; // WHY: Panel icons are black.
             return btn;
         };
 
-        const createSlider = function (color, onDragMove, onDragEnd) {
+        // range: { minValue, maxValue, step }: the real values of the setting (no converter)
+        const createSlider = function (color, range, onMove, onMoveEnd) {
             return Slider({
                 width: 250,
-                trackHeight: 8,
-                minThumbHeight: 26,
+                styleName: T.sliderStyle,
+                minThumbHeight: 36, // WHY 36: the ring of a dragged knob (24 + 2 x 6 px) fits; the default 44 made the cards taller
                 trackColor: color,
-                trackBackgroundColor: Ink(0.1),
-                thumbColor: Ink(0.9),
+                minValue: range.minValue,
+                maxValue: range.maxValue,
+                step: range.step,
                 showValueOnSet: 0,
-                showValueOnDrag: 0, // WHY: Slider shows 0-100. The real value is shown in a label.
-                onDragMove: onDragMove,
-                onDragEnd: onDragEnd,
+                showValueOnDrag: 0, // WHY: the value is shown in a label.
+                onChange: function (self) { onMove(self.value); },
+                onChangeEnd: onMoveEnd,
             });
         };
 
@@ -597,24 +581,19 @@
             that.elem.style.flexWrap = "wrap";
 
                 HGroup({ width: "auto", height: "auto", align: "left center", gap: 20 });
+                that.css = { maxWidth: "100%", minWidth: "0px", flexShrink: "1" }; // WHY: "auto" grows with its content, out of the screen of a phone
                 that.elem.style.flexWrap = "wrap";
 
                     VGroup({ width: "auto", height: "auto", align: "left top", gap: 0 });
+                    that.css = { maxWidth: "100%", minWidth: "0px", flexShrink: "1" }; // WHY: "auto" grows with its content, out of the screen of a phone
                         Label({ text: "Greenhouse", fontSize: 26, textColor: Ink(0.95) });
                         that.elem.style.fontFamily = "opensans-bold";
                         lblHouse = Label({ text: "", fontSize: 14, textColor: Ink(0.5) });
                     endGroup();
 
-                    zoneSelect = TinySelect({
-                        title: "Zone",
-                        list: ZONES.map(function (z) { return { id: z.id, label: z.name }; }),
-                        height: 40, fontSize: 15, color: CARD_COLOR, border: 1, borderColor: CARD_BORDER_COLOR, round: 8,
-                        labelTextColor: Ink(0.95),
-                        arrowIcon: LIB_PATH + "comp/tiny-select/arrow.svg", arrowSize: 20, invertIconColor: T.invertIcon,
-                        listFontSize: 15, listTextColor: Ink(0.85), listOverTextColor: ACCENT_COLOR, listBackgroundColor: FIELD_COLOR, listBorderColor: Ink(0.15),
-                        onSelect: function (index) { if (isReady) selectZone(index); },
-                    });
-                    zoneSelect.lblTitle.textColor = Ink(0.5);
+                    zoneSelect = Theme.createSelect(ZONES.map(function (z) { return { value: z.id, label: z.name }; }), function (id, index) {
+                        selectZone(index);
+                    }, { titleText: "Zone", color: CARD_COLOR, fontSize: 15, arrowSize: 20 });
 
                     lblStatus = Label({ text: "", fontSize: 13, round: 100, border: 1, padding: [12, 4] });
                     lblStatus.elem.style.whiteSpace = "nowrap";
@@ -622,15 +601,18 @@
                 endGroup();
 
                 HGroup({ width: "auto", height: "auto", align: "right center", gap: 16 });
+                that.css = { maxWidth: "100%", minWidth: "0px", flexShrink: "1" }; // WHY: "auto" grows with its content, out of the screen of a phone
 
                     VGroup({ width: "auto", height: "auto", align: "right center", gap: 0 });
+                    that.css = { maxWidth: "100%", minWidth: "0px", flexShrink: "1" }; // WHY: "auto" grows with its content, out of the screen of a phone
                         lblClock = Label({ text: "", fontSize: 22, textColor: Ink(0.95) });
                         that.elem.style.fontVariantNumeric = "tabular-nums";
-                        lblWeather = Label({ text: "", fontSize: 12, textColor: Ink(0.5) });
-                        that.elem.style.whiteSpace = "nowrap";
+                        lblWeather = Label({ text: "", width: "100%", fontSize: 12, textColor: Ink(0.5) });
+                        that.css = { whiteSpace: "normal", textAlign: "right", width: "max-content", maxWidth: "100%" }; // WHY: On one line when it fits, wraps on a phone
                     endGroup();
 
                     const btnMore = createButton("More", "top-bar/apps.png", function () { });
+                    btnMore.css = { flexShrink: "0" }; // WHY: The texts wrap on a phone, not this button
                     moreMenu = ContextMenu({
                         items: [
                             { text: "Test: Heatwave outside", key: "heatwave" },
@@ -677,10 +659,10 @@
                     mapBox.position = "relative";
                     mapBox.elem.innerHTML = createMapSvg();
                     map.svg = mapBox.elem.querySelector("svg");
-                    ZONES.forEach(function (z, index) {
+                    ZONES.forEach(function (z) {
                         const g = map.svg.querySelector("#zone-" + z.id);
                         g.style.cursor = "pointer";
-                        g.addEventListener("click", function () { zoneSelect.setSelectedIndex(index); });
+                        g.addEventListener("click", function () { zoneSelect.setValue(z.id); });
                     });
 
                     HGroup({ width: "100%", height: "auto", align: "left center", gap: 14 });
@@ -724,7 +706,7 @@
             startRow();
                 KPI_LIST.forEach(function (kpi) {
                     const kpiBox = SparkLineBox({
-                        height: 100, title: kpi.title, valueText: "", iconFile: ASSETS + kpi.iconFile, lineColor: kpi.lineColor, maxValue: kpi.maxValue,
+                        height: 100, titleText: kpi.title, valueText: "", iconFile: ASSETS + kpi.iconFile, lineColor: kpi.lineColor, maxValue: kpi.maxValue,
                         style: {
                             box: { color: CARD_COLOR, border: 1, borderColor: CARD_BORDER_COLOR, round: 12 },
                             text: { padding: 14 },
@@ -748,43 +730,52 @@
 
             startRow();
 
-                chartClimate = ChartBox({
+                // WHY two charts: °C and % on one chart needed two value axes. Where two scales meet
+                //     is free, so that chart showed a relation that is not in the data.
+                chartTemperature = GraphBox({
                     height: 320, type: "line", theme: T.chartTheme,
-                    title: "Zone Climate Today", subtitle: "Every 15 minutes",
-                    beginAtZero: 0, animated: 0, legend: "top",
+                    titleText: "Zone Temperature Today", subtitleText: "Every 15 minutes",
+                    beginAtZero: 0, softMinValue: 10, softMaxValue: 35,
+                    curve: "smooth", showPoints: 0, maxLabels: 8,
                     labels: [],
-                    datasets: [
-                        { label: "Temperature (°C)", data: [], borderColor: TEMP_COLOR, tension: 0.35, yAxisID: "y" },
-                        { label: "Humidity (%)", data: [], borderColor: HUMIDITY_COLOR, tension: 0.35, yAxisID: "y1" },
-                        { label: "Soil (%)", data: [], borderColor: SOIL_COLOR, tension: 0.35, borderDash: [5, 4], yAxisID: "y1" },
-                    ],
-                    options: {
-                        elements: { point: { radius: 0 } },
-                        interaction: { mode: "index", intersect: false },
-                        scales: {
-                            x: { ticks: { maxTicksLimit: 8 } },
-                            y: { position: "left", suggestedMin: 10, suggestedMax: 35, title: { display: true, text: "°C" } },
-                            y1: { position: "right", min: 0, max: 100, grid: { drawOnChartArea: false }, title: { display: true, text: "%" } },
-                        },
-                    },
+                    datasets: [{ label: "Temperature", data: [], color: TEMP_COLOR }],
+                    formatValue: function (value) { return value + " °C"; },
                     style: {
                         box: { color: CARD_COLOR, borderColor: CARD_BORDER_COLOR, round: 12, padding: 16 },
-                        chart: { colors: [TEMP_COLOR, HUMIDITY_COLOR, SOIL_COLOR] },
                     },
                 });
-                setFlex(chartClimate, "2 1 520px");
-                chartClimate.elem.style.height = "auto";
-                chartClimate.elem.style.minHeight = "320px";
+                setFlex(chartTemperature, "1 1 320px");
+                chartTemperature.elem.style.height = "auto";
+                chartTemperature.elem.style.minHeight = "320px";
 
-                chartRuntime = ChartBox({
+                chartMoisture = GraphBox({
+                    height: 320, type: "line", theme: T.chartTheme,
+                    titleText: "Humidity and Soil Today", subtitleText: "Every 15 minutes",
+                    legend: "top", minValue: 0, maxValue: 100,
+                    curve: "smooth", showPoints: 0, maxLabels: 8,
+                    labels: [],
+                    datasets: [
+                        { label: "Humidity", data: [], color: HUMIDITY_COLOR },
+                        { label: "Soil", data: [], color: SOIL_COLOR, dashed: 1 },
+                    ],
+                    formatValue: function (value) { return value + "%"; },
+                    style: {
+                        box: { color: CARD_COLOR, borderColor: CARD_BORDER_COLOR, round: 12, padding: 16 },
+                    },
+                });
+                setFlex(chartMoisture, "1 1 320px");
+                chartMoisture.elem.style.height = "auto";
+                chartMoisture.elem.style.minHeight = "320px";
+
+                chartRuntime = GraphBox({
                     height: 320, type: "bar", theme: T.chartTheme, horizontal: 1,
-                    title: "Actuator Runtime Today", subtitle: "Minutes, selected zone",
+                    titleText: "Actuator Runtime Today", subtitleText: "Minutes, selected zone",
                     labels: ["Heater", "Fan", "Lights", "Irrigation", "CO₂"],
                     values: [0, 0, 0, 0, 0],
                     formatValue: function (value) { return value + " min"; },
                     style: {
                         box: { color: CARD_COLOR, borderColor: CARD_BORDER_COLOR, round: 12, padding: 16 },
-                        chart: { colors: [ACCENT_COLOR] },
+                        colors: { colors: [ACCENT_COLOR] },
                     },
                 });
                 setFlex(chartRuntime, "1 1 280px");
@@ -805,6 +796,7 @@
                             RadioButton({
                                 group: "zoneMode", value: mode.value,
                                 labelText: mode.text + " <span style='color:" + Ink(0.4) + "; font-size: 12px'>" + mode.desc + "</span>",
+                                allowHtml: 1,
                                 style: DARK_RADIO_STYLE,
                                 onChange: function (self) { if (isRendering) return; setMode(zone, self.value); renderAll(); },
                             });
@@ -826,10 +818,10 @@
                                 setpointLabels[item.key] = Label({ text: "", fontSize: 15, textColor: Ink(0.95) });
                                 that.elem.style.fontFamily = "opensans-bold";
                             endGroup();
-                            setpointSliders[item.key] = createSlider(item.color,
-                                function (value) { setpointLabels[item.key].text = sliderToRange(value, item.min, item.max) + item.unit; },
+                            setpointSliders[item.key] = createSlider(item.color, { minValue: item.min, maxValue: item.max, step: 1 },
+                                function (value) { setpointLabels[item.key].text = value + item.unit; },
                                 function () {
-                                    const v = sliderToRange(setpointSliders[item.key].getValue(), item.min, item.max);
+                                    const v = setpointSliders[item.key].getValue();
                                     if (v === zone.setpoints[item.key]) return;
                                     zone.setpoints[item.key] = v;
                                     setpointLabels[item.key].text = v + item.unit;
@@ -875,10 +867,10 @@
                             lblVent = Label({ text: "", fontSize: 15, textColor: Ink(0.95) });
                             that.elem.style.fontFamily = "opensans-bold";
                         endGroup();
-                        sliderVent = createSlider(ACCENT_COLOR,
-                            function (value) { lblVent.text = Math.round(value / 10) * 10 + "% open"; },
+                        sliderVent = createSlider(ACCENT_COLOR, { minValue: 0, maxValue: 100, step: 10 },
+                            function (value) { lblVent.text = value + "% open"; },
                             function () {
-                                const v = Math.round(sliderVent.getValue() / 10) * 10;
+                                const v = sliderVent.getValue();
                                 if (v === zone.vent) return;
                                 zone.vent = v;
                                 addEvent(zone, "Info", "Roof vents set to " + v + "% (manual)");
@@ -895,12 +887,12 @@
                     createSmallTitle("Grow light schedule");
                     HGroup({ width: "100%", height: "auto", align: "left center", gap: 10 });
                     that.elem.style.flexWrap = "wrap";
-                        selectLightFrom = SelectTime({
+                        selectLightFrom = TimePicker({
                             width: 116, height: 38, minuteStep: 30, showClearButton: 0, style: TIME_STYLE,
                             onChange: function (self) { if (isRendering || !self.value) return; zone.lightFrom = self.value; addEvent(zone, "Info", "Lights schedule from " + self.value); },
                         });
                         Label({ text: "to", fontSize: 13, textColor: Ink(0.5) });
-                        selectLightTo = SelectTime({
+                        selectLightTo = TimePicker({
                             width: 116, height: 38, minuteStep: 30, showClearButton: 0, style: TIME_STYLE,
                             onChange: function (self) { if (isRendering || !self.value) return; zone.lightTo = self.value; addEvent(zone, "Info", "Lights schedule to " + self.value); },
                         });
@@ -915,10 +907,10 @@
                             lblIrrigation = Label({ text: "", fontSize: 15, textColor: Ink(0.95) });
                             that.elem.style.fontFamily = "opensans-bold";
                         endGroup();
-                        sliderIrrigation = createSlider(HUMIDITY_COLOR,
-                            function (value) { lblIrrigation.text = sliderToRange(value, 2, 20) + " min"; },
+                        sliderIrrigation = createSlider(HUMIDITY_COLOR, { minValue: 2, maxValue: 20, step: 1 },
+                            function (value) { lblIrrigation.text = value + " min"; },
                             function () {
-                                const v = sliderToRange(sliderIrrigation.getValue(), 2, 20);
+                                const v = sliderIrrigation.getValue();
                                 if (v === zone.irrigationMinutes) return;
                                 zone.irrigationMinutes = v;
                                 addEvent(zone, "Info", "Irrigation run time set to " + v + " min");
@@ -1044,16 +1036,6 @@
 
         };
 
-        // *** VALUE CONVERTERS:
-
-        const sliderToRange = function (value, min, max) {
-            return Math.round(min + value / 100 * (max - min));
-        };
-
-        const rangeToSlider = function (v, min, max) {
-            return (v - min) / (max - min) * 100;
-        };
-
         // *** ACTIONS:
 
         const onMoreMenuClick = function (key) {
@@ -1093,17 +1075,21 @@
 
         // *** RENDER:
 
+        const fillClimateCharts = function () {
+            chartTemperature.data.labels = zone.chart.labels.slice();
+            chartTemperature.data.datasets[0].data = zone.chart.temp.slice();
+            chartTemperature.update();
+            chartMoisture.data.labels = zone.chart.labels.slice();
+            chartMoisture.data.datasets[0].data = zone.chart.humidity.slice();
+            chartMoisture.data.datasets[1].data = zone.chart.soil.slice();
+            chartMoisture.update();
+        };
+
         const selectZone = function (index) {
 
             zone = ZONES[index];
 
-            chartClimate.whenReady(function () {
-                chartClimate.data.labels = zone.chart.labels.slice();
-                chartClimate.data.datasets[0].data = zone.chart.temp.slice();
-                chartClimate.data.datasets[1].data = zone.chart.humidity.slice();
-                chartClimate.data.datasets[2].data = zone.chart.soil.slice();
-                chartClimate.update("none");
-            });
+            fillClimateCharts();
 
             renderAll();
 
@@ -1209,18 +1195,10 @@
         };
 
         const renderCharts = function () {
-            chartClimate.whenReady(function () {
-                chartClimate.data.labels = zone.chart.labels.slice();
-                chartClimate.data.datasets[0].data = zone.chart.temp.slice();
-                chartClimate.data.datasets[1].data = zone.chart.humidity.slice();
-                chartClimate.data.datasets[2].data = zone.chart.soil.slice();
-                chartClimate.update("none");
-            });
-            chartRuntime.whenReady(function () {
-                const r = zone.runtime;
-                chartRuntime.data.datasets[0].data = [r.heater, r.fan, r.lights, r.irrigation, r.co2];
-                chartRuntime.update("none");
-            });
+            fillClimateCharts();
+            const r = zone.runtime;
+            chartRuntime.data.datasets[0].data = [r.heater, r.fan, r.lights, r.irrigation, r.co2];
+            chartRuntime.update();
         };
 
         const renderControls = function () {
@@ -1232,7 +1210,7 @@
             Object.keys(setpointSliders).forEach(function (key) {
                 const item = setpointSliders[key].range;
                 setpointLabels[key].text = zone.setpoints[key] + item.unit;
-                if (sliderToRange(setpointSliders[key].getValue(), item.min, item.max) !== zone.setpoints[key]) setpointSliders[key].setValue(rangeToSlider(zone.setpoints[key], item.min, item.max));
+                if (setpointSliders[key].getValue() !== zone.setpoints[key]) setpointSliders[key].setValue(zone.setpoints[key]);
             });
             isRendering = 0;
             renderCharts();
@@ -1248,7 +1226,7 @@
                 actuatorStates[item.key].color = (on) ? ((item.key === "lights") ? LIGHT_COLOR : (item.key === "irrigation") ? HUMIDITY_COLOR : ACCENT_COLOR) : Ink(0.2);
             });
             lblVent.text = z.vent + "% open";
-            if (Math.round(sliderVent.getValue() / 10) * 10 !== z.vent) sliderVent.setValue(z.vent);
+            if (sliderVent.getValue() !== z.vent) sliderVent.setValue(z.vent);
             setInteractive(sliderVent, manual);
             isRendering = 0;
         };
@@ -1258,7 +1236,7 @@
             selectLightFrom.setTime(zone.lightFrom, 1);
             selectLightTo.setTime(zone.lightTo, 1);
             lblIrrigation.text = zone.irrigationMinutes + " min";
-            if (sliderToRange(sliderIrrigation.getValue(), 2, 20) !== zone.irrigationMinutes) sliderIrrigation.setValue(rangeToSlider(zone.irrigationMinutes, 2, 20));
+            if (sliderIrrigation.getValue() !== zone.irrigationMinutes) sliderIrrigation.setValue(zone.irrigationMinutes);
             chkRain.setChecked((zone.skipRain) ? 1 : 0, 1);
             isRendering = 0;
         };
@@ -1301,9 +1279,9 @@
                 VGroup({ width: "100%", height: "auto", align: "left top", gap: 6 });
                 that.elem.style.padding = "10px 0px";
                     harvestProgress = ProgressBar({
-                        width: "100%", value: Math.min(100, z.daysSincePlanted / z.harvestDays * 100), styleName: "modern",
+                        width: "100%", value: Math.min(100, z.daysSincePlanted / z.harvestDays * 100), styleName: T.styleName,
                         valueFormat: function (self) { return Math.round(self.value) + "%"; },
-                        style: { track: { height: 10, color: Ink(0.08) }, bar: { color: z.color }, valueText: { fontSize: 13, textColor: Ink(0.6) } },
+                        style: Theme.progressStyle({ color: z.color, titleFontSize: 16 }),
                     });
                     harvestProgress.setTitleText("Growth");
                 endGroup();
@@ -1313,7 +1291,7 @@
                 that.elem.style.borderTop = "1px solid " + Ink(0.06);
                 that.elem.style.justifyContent = "space-between";
                     Label({ text: "Planted", fontSize: 14, textColor: Ink(0.5) });
-                    selectPlanted = SelectDate({
+                    selectPlanted = DatePicker({
                         width: 150, height: 36, format: "DD MMM YYYY", date: z.planted, maxDate: new Date(),
                         showClearButton: 0, style: DATE_STYLE,
                         onChange: function (self) {
@@ -1335,19 +1313,18 @@
             const previous = getDefaultContainerBox();
             setDefaultContainerBox(grpEventHost);
                 grpEventHost.table = TinyTable({
-                    columnHeaders: ["TIME", "LEVEL", "MESSAGE"],
-                    columnWidths: ["16%", "18%", "65%"],
-                    dataRows: zone.events.slice(0, 10).map(function (e) { return [e.time, e.level, e.message]; }),
-                    headerBackgroundColor: FIELD_COLOR, headerTextColor: Ink(0.6), headerBorderColor: FIELD_COLOR, headerFontSize: 12,
-                    borderWidth: 1, borderRadius: 8, borderColor: CARD_BORDER_COLOR, bodyBackgroundColor: CARD_COLOR,
-                    cellFontSize: 13, cellTextColor: Ink(0.8), rowHoverBackgroundColor: Ink(0.05), rowHoverBorderColor: Ink(0.1),
-                    onCellRender: function (cell) {
-                        if (cell.index === 0) cell.textColor = Ink(0.5);
-                        if (cell.index === 1) cell.textColor = LEVEL_COLORS[cell.text] || Ink(0.8);
+                    columns: Theme.tableColumns(["TIME", "LEVEL", "MESSAGE"], ["16%", "18%", "65%"]),
+                    rows: zone.events.slice(0, 10).map(function (e) { return [e.time, e.level, e.message]; }),
+                    allowHtml: 1, // (the texts are made by the panel, user texts are escaped)
+                    style: Theme.tableStyle({ headerColor: FIELD_COLOR, bodyColor: CARD_COLOR, borderColor: CARD_BORDER_COLOR, fontSize: 13 }),
+                    onCellCreate: function (cell) {
+                        if (cell.columnIndex === 0) cell.label.textColor = Ink(0.5);
+                        if (cell.columnIndex === 1) cell.label.textColor = LEVEL_COLORS[cell.value] || Ink(0.8);
                     },
                 });
-                grpEventHost.table.width = "100%";
+                Theme.fillTableWidth(grpEventHost.table);
                 grpEventHost.table.elem.style.minWidth = "420px";
+                grpEventHost.scrollX = 1; // WHY: a phone is narrower than the table
             setDefaultContainerBox(previous);
         };
 

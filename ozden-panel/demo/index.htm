@@ -6,10 +6,10 @@
         
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- , user-scalable=no -->
-        <!-- SEO: The live demo of the admin-panel site (the self-contained copy of 04-template-m2/js-admin-panel, only .min.js files): not in search results. -->
+        <!-- SEO: the live demo of the site (made by tools/make-demo.sh from 04-templates/ozden-panel): not in search results. -->
         <meta name="robots" content="noindex, follow">
 
-        <!-- APP (PWA): easy-pwa.js (04-template-m2/easy-pwa), online only. Settings at the top of easy-pwa.js.
+        <!-- APP (PWA): easy-pwa.js (04-templates/easy-pwa), online only. Settings at the top of easy-pwa.js.
              Only this page loads it: the module pages open inside it and are served by its service worker too.
              An app on phones and tablets only (desktopApp: false): easy-pwa.js adds the manifest link there, so it is not written here. -->
         <link rel="icon" type="image/png" href="icon/icon-192.png">
@@ -17,9 +17,9 @@
 
         <!-- LIBRARY FILES -->
         <!-- <link rel="preload" href="image.png" as="image"> -->
-        <link rel="preload" href="basic/font/open-sans/OpenSans-Regular.ttf" as="font" crossorigin="anonymous">
+        <link rel="preload" href="basic/font/open-sans/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
         <link rel="stylesheet" type="text/css" href="basic/basic.min.css">
-        <link rel="stylesheet" type="text/css" href="common/ui-standards.min.css">
+        <link rel="stylesheet" type="text/css" href="common/ui-standards.css">
         <script src="basic/basic.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="basic/scroll-bar.min.js" type="text/javascript" charset="utf-8"></script>
 
@@ -31,41 +31,42 @@
         <script src="managers/database.min.js" type="text/javascript" charset="utf-8"></script>
         
         <script src="comp/tooltip.min.js" charset="utf-8" defer></script>
-        <script src="comp/input-b.min.js" charset="utf-8" defer></script>
-        <script src="comp/email-input-b.min.js" charset="utf-8" defer></script>
-        <script src="comp/password-input-b.min.js" charset="utf-8" defer></script>
+        <script src="comp/text-field.min.js" charset="utf-8" defer></script>
+        <script src="comp/email-field.min.js" charset="utf-8" defer></script>
+        <script src="comp/password-field.min.js" charset="utf-8" defer></script>
         <script src="comp/left-menu.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="comp/badge-v2.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="comp/search-input-v2.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="comp/tiny-select.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="comp/waiting.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="comp/text-tabs.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="comp/ui-web-view.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="comp/badge.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="comp/search-input.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="comp/select-box.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="comp/smart-button.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="comp/loading-screen.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="comp/tabs.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="comp/web-view.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="comp/toggle.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="comp/dialog.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="comp/number-input-b.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="comp/number-field.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="comp/hold-to-confirm-button.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="comp/context-menu.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="comp/search-results.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="comp/smart-table.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="comp/login-page-v2.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="comp/login-page.min.js" type="text/javascript" charset="utf-8"></script>
         <!-- Home page (dashboard) components -->
         <script src="comp/tiny-table.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="comp/button-with-icon.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="comp/line-progress-bar.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="comp/mini-graph-box.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="comp/spark-line-box.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="comp/chart-box.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="comp/graph-box.min.js" type="text/javascript" charset="utf-8"></script>
         <!-- Reports page components -->
         <script src="comp/check-box.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="comp/select-date.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="comp/date-picker.min.js" type="text/javascript" charset="utf-8"></script>
         <!-- Media page components -->
         <script src="comp/breadcrumbs.min.js" type="text/javascript" charset="utf-8"></script>
         <!-- Settings page components -->
         <script src="comp/radio-button.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="comp/slider.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="comp/select-time.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="comp/select-file.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="comp/time-picker.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="comp/file-picker.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="comp/scroll-area.min.js" type="text/javascript" charset="utf-8"></script>
 
         <script src="common/top-bar.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="common/main-view.min.js" type="text/javascript" charset="utf-8"></script>
@@ -89,10 +90,7 @@
         <script src="pages/activity.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="pages/user-actions.min.js" type="text/javascript" charset="utf-8"></script>
         <script src="pages/edit-user.min.js" type="text/javascript" charset="utf-8"></script>
-        
-        <!-- ALL COMPONENTS IN ONE FILE -->
-        <!-- <script src="components.js" type="text/javascript" charset="utf-8"></script> -->
-         
+
         <!--
 
         /* Bismillah */
@@ -110,6 +108,7 @@
         // Ekran bu değerden genişse panel normal boyutta görünür (zoom 1).
         // Daha dar ekranlarda, yerleşim bozulmasın diye panelin tamamı küçülür (zoom out).
         const PAGE_FIT_WIDTH = 650;
+        const FINGER_HEIGHT = 44; // px on the screen: a row of the left menu that a finger can hit
 
         // NOTE: page.fit(650) -> ekran >= 650px ise zoom 1, değilse zoom = ekranGenisligi / 650.
         const fitPageWidth = function() {
@@ -137,10 +136,10 @@
         const fillTestData = function() {
 
             // TEST DATA: Fill the user data
-            loginPage.loginEmail.setInputValue("bugra.ozden@gmail.com");
-            loginPage.loginPassword.setInputValue("123456");
+            loginPage.loginEmail.setValue("bugra.ozden@gmail.com");
+            loginPage.loginPassword.setValue("123456");
             // Call manuel to check form with out edit
-            loginPage.loginEmail.onEdit();
+            loginPage.loginEmail.onChange();
 
         };
 
@@ -153,12 +152,11 @@
                 panelName: "MY PANEL v25.08.11",
                 onLoginClick: onLoginClick,
                 onSignupClick: onSignupClick,
-                showPasswordIconFile: "comp/password-input-b/show-btn.png",
-                hidePasswordIconFile: "comp/password-input-b/hide-btn.png",
-                waitingIcon: "comp/waiting/clock3.png",
+                showPasswordIconFile: "comp/password-field/show-btn.png",
+                hidePasswordIconFile: "comp/password-field/hide-btn.png",
                 signupPasswordParams: {
-                    minChar: 8,
-                    minCharWarningText: "Password must be at least 8 characters",
+                    minLength: 8,
+                    minLengthWarningText: "Password must be at least 8 characters",
                     mustUseNumber: 1,
                     mustUseLetter: 1,
                     mustUseUppercase: 0,
@@ -168,7 +166,7 @@
             };
 
             // WHY: The login page is dark by itself. The light theme uses the light style of the
-            //      component (comp-m2/login-page-v2.js). mergeIntoIfMissing fills only what is not set above.
+            //      component (comp/login-page.js). mergeIntoIfMissing fills only what is not set above.
             if (!T.isDark) mergeIntoIfMissing(loginParams, LoginPageLightStyle);
 
             loginPage = LoginPage(loginParams);
@@ -176,12 +174,10 @@
             // WHY: The panel name of the login page is written in white inside the component.
             if (!T.isDark && loginPage.title) loginPage.title.textColor = Black(0.35);
 
-            const _googleIconFile = "https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg";
-            const _appleIconFile = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRsP-EH-Fc-gjQMFgxj4g1pkFGVCK8Y2deHA&s";
-
-            // Add custom login buttons:
-            loginPage.createButtonWithIcon("Sign in with Google", _googleIconFile, onLoginWithGoogle);
-            loginPage.createButtonWithIcon("Sign in with Apple", _appleIconFile, onLoginWithApple);
+            // Add custom login buttons: their logos are drawn by LoginPage, the apple in the text color of its button
+            // (dark on the light theme, light on the dark one)
+            loginPage.createButtonWithIcon("Sign in with Google", LoginPage.GOOGLE_LOGO, onLoginWithGoogle);
+            loginPage.createButtonWithIcon("Sign in with Apple", LoginPage.getAppleLogo(loginPage.style.customLoginButton.textColor), onLoginWithApple);
 
             // TEST
             fillTestData();
@@ -216,39 +212,42 @@
 
             // Menu items
             const menuItems = [
-                { key: HomePage.KEY, type: "button", text: "Home", icon: "assets/left-menu/home.png" },
-                { key: ReportsPage.KEY, type: "button", text: "Reports", icon: "assets/left-menu/reports.png" },
-                { key: OrdersPage.KEY, type: "button", text: "Orders", icon: "assets/top-bar/bookmark.png" },
-                { key: ProductsPage.KEY, type: "button", text: "Products", icon: "assets/left-menu/extension.png" },
-                { key: CustomersPage.KEY, type: "button", text: "Customers", icon: "assets/top-bar/user.png" },
+                { key: HomePage.KEY, type: "button", text: "Home", iconFile: "assets/left-menu/home.png" },
+                { key: ReportsPage.KEY, type: "button", text: "Reports", iconFile: "assets/left-menu/reports.png" },
+                { key: OrdersPage.KEY, type: "button", text: "Orders", iconFile: "assets/top-bar/bookmark.png" },
+                { key: ProductsPage.KEY, type: "button", text: "Products", iconFile: "assets/left-menu/extension.png" },
+                { key: CustomersPage.KEY, type: "button", text: "Customers", iconFile: "assets/top-bar/user.png" },
                 { key: "divider1", type: "header", text: "CONTENTS" },
-                //{ key: UsersPage.KEY, type: "button", text: "Users", icon: "assets/left-menu/data-table.png" },
-                { key: UserListPage.KEY, type: "button", text: "User List", icon: "assets/top-bar/user.png" },
-                { key: RolesPage.KEY, type: "button", text: "Roles & Permissions", icon: "assets/maybe.png" },
-                { key: ActivityPage.KEY, type: "button", text: "Activity Log", icon: "assets/top-bar/filter.png" },
-                { key: ContentsPage.KEY, type: "button", text: "Contents", icon: "assets/left-menu/data-table.png" },
-                { key: MediaPage.KEY, type: "button", text: "Media Library", icon: "assets/left-menu/dashboard.png" },
+                //{ key: UsersPage.KEY, type: "button", text: "Users", iconFile: "assets/left-menu/data-table.png" },
+                { key: UserListPage.KEY, type: "button", text: "User List", iconFile: "assets/top-bar/user.png" },
+                { key: RolesPage.KEY, type: "button", text: "Roles & Permissions", iconFile: "assets/maybe.png" },
+                { key: ActivityPage.KEY, type: "button", text: "Activity Log", iconFile: "assets/top-bar/filter.png" },
+                { key: ContentsPage.KEY, type: "button", text: "Contents", iconFile: "assets/left-menu/data-table.png" },
+                { key: MediaPage.KEY, type: "button", text: "Media Library", iconFile: "assets/left-menu/dashboard.png" },
                 { key: "divider1", type: "header", text: "MODULES" },
-                { key: "module6", type: "button", text: "Energy Hub (Full)", icon: "assets/left-menu/bolt.png", dontSelect: 1 },
-                { key: "module7", type: "button", text: "3D Printers (Right)", icon: "assets/left-menu/extension.png", dontSelect: 1 },
-                { key: "module8", type: "button", text: "Cold Rooms (Main)", icon: "assets/left-menu/dashboard.png" },
-                { key: "module9", type: "button", text: "Elevator Fleet", icon: "assets/left-menu/url.png" },
-                { key: "module10", type: "button", text: "Greenhouse", icon: "assets/left-menu/code.png" },
-                { key: "module11", type: "button", text: "Arduino Projects", icon: "assets/left-menu/extension.png" },
+                { key: "module6", type: "button", text: "Energy Hub (Full)", iconFile: "assets/left-menu/bolt.png", dontSelect: 1 },
+                { key: "module7", type: "button", text: "3D Printers (Right)", iconFile: "assets/left-menu/extension.png", dontSelect: 1 },
+                { key: "module8", type: "button", text: "Cold Rooms (Main)", iconFile: "assets/left-menu/dashboard.png" },
+                { key: "module9", type: "button", text: "Elevator Fleet", iconFile: "assets/left-menu/url.png" },
+                { key: "module10", type: "button", text: "Greenhouse", iconFile: "assets/left-menu/code.png" },
+                { key: "module11", type: "button", text: "Arduino Projects", iconFile: "assets/left-menu/extension.png" },
                 // WHY: Boş örnek modüller (1-3) listenin sonunda dursun; dolu modüller önce gelsin.
-                { key: "module1", type: "button", text: "Module 1 (Main)", icon: "assets/left-menu/brick.png" },
-                { key: "module2", type: "button", text: "Module 2 (Full)", icon: "assets/left-menu/brick.png", dontSelect: 1 },
-                { key: "module3", type: "button", text: "Module 3 (Right)", icon: "assets/left-menu/brick.png", dontSelect: 1 },
+                { key: "module1", type: "button", text: "Module 1 (Main)", iconFile: "assets/left-menu/brick.png" },
+                { key: "module2", type: "button", text: "Module 2 (Full)", iconFile: "assets/left-menu/brick.png", dontSelect: 1 },
+                { key: "module3", type: "button", text: "Module 3 (Right)", iconFile: "assets/left-menu/brick.png", dontSelect: 1 },
                 { key: "divider1", type: "header", text: "URL MODULES" },
-                { key: "url1", type: "button", text: "HandBook", icon: "assets/left-menu/bolt.png", dontSelect: 1 },
-                { key: "url2", type: "button", text: "Personal Expense", icon: "assets/left-menu/code.png", dontSelect: 1 },
-                { key: "url3", type: "button", text: "ToDo List", icon: "assets/left-menu/code.png", dontSelect: 1 },
+                { key: "url1", type: "button", text: "HandBook", iconFile: "assets/left-menu/bolt.png", dontSelect: 1 },
+                { key: "url2", type: "button", text: "Personal Expense", iconFile: "assets/left-menu/code.png", dontSelect: 1 },
+                { key: "url3", type: "button", text: "ToDo List", iconFile: "assets/left-menu/code.png", dontSelect: 1 },
             ];
 
             // Left Menu
             // WHY: The menu keeps its own default look (dark, red selection) in every theme, so
             //      it reads its own ink keys instead of Ink()/T.invertIcon, which follow the page.
+            // WHY: page.fit() zooms the page: on a phone the 40 px rows of the menu were 24 px high on the screen.
+            const isTouchScreen = window.matchMedia("(hover: none)").matches;
             window.leftMenu = LeftMenu({
+                itemHeight: isTouchScreen ? Math.max(40, Math.round(FINGER_HEIGHT / page.zoom)) : 40,
                 backgroundColor: T.menu,
                 selectedColor: T.menuSelected,
                 titleColor: T.menuTitle,
@@ -257,14 +256,14 @@
                 hoverColor: T.menuHoverColor,
                 invertIconColor: T.menuInvertIcon,
                 items: menuItems,
-                onItemClick: function(item) {
+                onItemClick: function(self, item) {
                     //println("Clicked Key: " + item.key);
                     openPageByKey(item.key);
                 }
             });
 
             // Add item to bottom
-            leftMenu.addItemToBottom({ key: SettingsPage.KEY, type: "button", text: "Settings", icon: "assets/left-menu/setting.png" });
+            leftMenu.addItemToBottom({ key: SettingsPage.KEY, type: "button", text: "Settings", iconFile: "assets/left-menu/setting.png" });
 
             // Pages for the search on the top bar
             topBar.setSearchPages(menuItems.concat([{ key: SettingsPage.KEY, type: "button", text: "Settings" }]));
@@ -273,7 +272,7 @@
             // Add random items to top
             /*
             for(var i = 0; i < 30; i++) {
-                leftMenu.addItemToTop({ key: "aaa" + i, type: "button", text: "Settings" + i, icon: "assets/data-table.png" });
+                leftMenu.addItemToTop({ key: "aaa" + i, type: "button", text: "Settings" + i, iconFile: "assets/data-table.png" });
             }
             */
 
@@ -281,12 +280,8 @@
             window.fullView = FullView();
 
             // Waiting
-            window.waiting = Waiting({
-                animated: 1, 
-                coverBackgroundColor: (T.isDark) ? "rgba(0,0,0,0.6)" : "rgba(0,0,0,0.35)",
-                waitingIcon: "comp/waiting/clock3.png", 
-            });
-            waiting.icon.elem.style.filter = T.iconFilter;
+        // NOTE: waiting.setMessageText("Saving..."); waiting.open(); ... waiting.close(); (LoadingScreen)
+            window.waiting = Theme.createWaiting();
 
             // Open the start page (Settings > Appearance)
             // WHY: After a theme change the panel is loaded again. The user stays on the same page.
@@ -510,7 +505,8 @@
                             container: rightView,
                         });
                         rightView.setWidth(450);
-                        rightView.page.elem.style.filter = "invert(100%)";
+                        // WHY only dark: the page is light; inverted it fits a dark theme (on the light theme it was black)
+                        if (T.isDark) rightView.page.elem.style.filter = "invert(100%)";
                         rightView.page.elem.style.borderLeft = "1px solid rgba(0,0,0,0.15)";
                     }
                     break;
@@ -540,6 +536,7 @@
 
             // TEST LOGIN:
             userData = null;
+            UserActionsPage.clearSession(); // (only the Sign Out of the profile cleared it: an old "Signed in" time was shown)
             basic.storage.save("appid_login", userData);
 
             // Try to logout with your service
@@ -550,10 +547,8 @@
         // Actions
         const onLoginClick = function() {
 
-            loginPage.showAlert("login");
-
-            const email = loginPage.loginEmail.getInputValue();
-            const password = loginPage.loginPassword.getInputValue();
+            const email = loginPage.loginEmail.getValue();
+            const password = loginPage.loginPassword.getValue();
 
             if (!email || !password) { loginPage.showAlert("Please enter email and password"); return; }
 
@@ -591,9 +586,9 @@
 
         const onSignupClick = function() {
 
-            const email = loginPage.signupEmail.getInputValue();
-            const p1 = loginPage.signupPassword.getInputValue();
-            const p2 = loginPage.signupPassword2.getInputValue();
+            const email = loginPage.signupEmail.getValue();
+            const p1 = loginPage.signupPassword.getValue();
+            const p2 = loginPage.signupPassword2.getValue();
 
             if (!email || !p1 || !p2) { loginPage.showAlert("Please fill all fields"); return; }
             if (p1 !== p2) { loginPage.showAlert("Passwords do not match"); return; }
@@ -601,11 +596,10 @@
             const onSuccess = function() {
 
                 loginPage.showAlert("Sign up successful. Check your email to confirm.", "#5DB182");
-                loginPage.signupPassword.setInputValue("");
-                loginPage.signupPassword2.setInputValue("");
-                loginPage.loginEmail.setInputValue(loginPage.signupEmail.getInputValue());
-                loginPage.setActiveTab(0);
-                loginPage.tabBar.selectByIndex(0);
+                loginPage.signupPassword.setValue("");
+                loginPage.signupPassword2.setValue("");
+                loginPage.loginEmail.setValue(loginPage.signupEmail.getValue());
+                loginPage.setActiveTab(0); // (it also selects the tab on the tab bar)
 
             };
 

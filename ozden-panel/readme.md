@@ -1,6 +1,6 @@
 # Web Admin Panel — Tanıtım ve Satış Sayfası
 
-`js-admin-panel` ürününü hizmet olarak satmak için hazırlanmış **tek sayfalık** web sitesi.
+`ozden-panel` ürününü hizmet olarak satmak için hazırlanmış **tek sayfalık** web sitesi.
 Sayfanın tamamı, panelin kendisi gibi **basic.js** ile, saf JavaScript ile çizilir.
 Framework, derleme adımı, paket yöneticisi ve CSS dosyası yoktur.
 
@@ -90,8 +90,18 @@ Servisin `$ALLOWED_ORIGINS` listesinde sitenin adresi olmalıdır (CORS).
 
 ## Canlı demo
 
-`CONFIG.demoURL` (varsayılan: `../js-admin-panel/index.htm`) bir iframe içinde açılır.
+`CONFIG.demoURL` (`demo/index.htm`) bir iframe içinde açılır.
 Panel, sayfa açılışını yavaşlatmamak için **ancak ziyaretçi düğmeye bastığında** yüklenir.
+
+`demo/`, `04-templates/ozden-panel` panelinin tek başına çalışan kopyasıdır. Panel değişince elle taşınmaz, yeniden üretilir:
+
+```
+tools/make-demo.sh                  # demo/ baştan yapılır
+tools/make-demo.sh --out /tmp/demo  # deneme: başka bir klasöre
+```
+
+`demo/` içindeki dosyalar elle değiştirilmez. Yalnızca uygulama olarak kurma parçaları orada yaşar ve korunur:
+`easy-pwa.js` (ayarları dosyanın başında), `manifest.webmanifest`, `icon/`.
 
 Demoyu başka bir adrese taşırsanız (örneğin `https://.../demo/`), `CONFIG.demoURL` değerini değiştirin.
 

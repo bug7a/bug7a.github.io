@@ -40,7 +40,7 @@ const CONFIG = {
 
     // *** DEMO:
     // Canlı demo, bu adresi bir iframe içinde açar.
-    // demo/: the self-contained copy of js-admin-panel (only .min.js files). Changes to js-admin-panel are carried over by hand.
+    // demo/: the self-contained copy of ozden-panel (only .min.js files), made again by tools/make-demo.sh.
     demoURL: "demo/index.htm",
 
     // *** PRICING:
