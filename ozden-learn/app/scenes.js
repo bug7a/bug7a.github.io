@@ -76,7 +76,7 @@ DemoScenes.SCENES = {
         return { openProject: "", projects: projects };
     },
     own: function () {
-        const code = DemoScenes.codeOf("dice", -1).replace("whitesmoke", "honeydew");
+        const code = DemoScenes.codeOf("dice", -1).replace("skyblue", "honeydew");
         const name = DemoScenes.say("My dice game", "Zar oyunum");
         return { openProject: "own:demo", own: { demo: { name: name, code: code, changedAt: Date.now() } } };
     },

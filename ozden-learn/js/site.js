@@ -32,7 +32,7 @@ SPDX-License-Identifier: Apache-2.0
 // *** THE SETTINGS
 
 const SITE_CONFIG = {
-    version: "0.1.1",
+    version: "0.1.2",
     // 0: no file to download and no public repository yet. 1: the downloads below, the links to the repository, the
     // build from the source.
     isReleased: 1,
