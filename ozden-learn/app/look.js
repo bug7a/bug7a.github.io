@@ -13,14 +13,14 @@
 // check went.
 const LOOKS = {
     minimal: {
-        ground: "#FFFFFF", side: "#F6F7F8", ink: "#1F1F1F", onInk: "#FFFFFF",
+        ground: "#FFFFFF", side: "#F6F7F8", corner: "#E7E9EB", ink: "#1F1F1F", onInk: "#FFFFFF",
         text: Black(.85), soft: Black(.58), faint: Black(.42), line: Black(.20), grid: Black(.08),
         focus: "#3D8BD9", selected: Black(.06), tint: "#E2EFFC",
         green: "#187958", greenOver: "#126548", amber: "#925906", amberTint: "#FFF3DC", danger: "#C24A36", dangerTint: "#FCEBE8",
         measure: { left: "#2467B8", top: "#7A45B0", size: "#B0386F" },
     },
     minimalDark: {
-        ground: "#1A1A19", side: "#232423", ink: "#EDEDEB", onInk: "#1A1A19",
+        ground: "#1A1A19", side: "#232423", corner: "#333533", ink: "#EDEDEB", onInk: "#1A1A19",
         text: White(.88), soft: White(.60), faint: White(.42), line: White(.18), grid: White(.08),
         focus: "#7FB6DE", selected: White(.08), tint: "#263E54",
         green: "#7FE3B5", greenOver: "#9BEBC6", amber: "#F0B56A", amberTint: "#3A2E1B", danger: "#FF9F93", dangerTint: "#402421",
@@ -78,6 +78,8 @@ const PATHS = {
     input: "M3 7h18v10H3zM7 10v4", picture: "M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 4M15.500 9v.1", press: "M5 4l13.500 8-6 1.500L9 19.500z",
     clock: "M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 1 0 0-17zM12 7.500V12l3 2", branch: "M12 4v5M12 9l-6 6v5M12 9l6 6v5",
     die: "M5 5h14v14H5zM9 9v.1M12 12v.1M15 15v.1", plus: "M12 5v14M5 12h14", trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13", folder: "M3 6h6l2 2h10v11H3z",
+    // About (about.js)
+    open: "M14 4h6v6M20 4L10 14M10 5H4v15h15v-6", next: "M9 5l7 7-7 7", lock: "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3",
 };
 
 function lineIcon(name, color) {
@@ -221,6 +223,12 @@ function dragsWindow(box) {
         Backend.dragTitle();
     };
     return box;
+}
+
+// The edge of a page of a learner, over the page. WHY not a line around it: gray between sky blue and white is a tone between the
+// two, and the edge looks blurred. Over the page it is a darker tone of its color (a lighter one in the dark window)
+function drawPageEdge(round = 4) {
+    return Box({ left: 0, top: 0, width: "100%", height: "100%", color: "transparent", round, boxShadow: "inset 0 0 0 1px " + colors.line });
 }
 
 function rule(place) {

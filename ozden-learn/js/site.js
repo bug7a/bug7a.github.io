@@ -32,7 +32,7 @@ SPDX-License-Identifier: Apache-2.0
 // *** THE SETTINGS
 
 const SITE_CONFIG = {
-    version: "0.1.2",
+    version: "0.1.3",
     // 0: no file to download and no public repository yet. 1: the downloads below, the links to the repository, the
     // build from the source.
     isReleased: 1,
@@ -51,16 +51,16 @@ const SITE_CONFIG = {
     // the sizes from `gh release view vX.Y.Z --json assets`, Ex: size: "6.0 MB" (an empty one is not shown).
     downloads: {
         mac: [
-            { key: "macArm", type: ".dmg", file: "Ozden.Learn_{version}_aarch64.dmg", size: "2.7 MB" },
-            { key: "macIntel", type: ".dmg", file: "Ozden.Learn_{version}_x64.dmg", size: "2.8 MB" },
+            { key: "macArm", type: ".dmg", file: "Ozden.Learn_{version}_aarch64.dmg", size: "2.8 MB" },
+            { key: "macIntel", type: ".dmg", file: "Ozden.Learn_{version}_x64.dmg", size: "3.0 MB" },
         ],
         windows: [
             { key: "windowsSetup", type: ".exe", file: "Ozden.Learn_{version}_x64-setup.exe", size: "2.4 MB" },
-            { key: "windowsMsi", type: ".msi", file: "Ozden.Learn_{version}_x64_en-US.msi", size: "3.2 MB" },
+            { key: "windowsMsi", type: ".msi", file: "Ozden.Learn_{version}_x64_en-US.msi", size: "3.3 MB" },
         ],
         linux: [
-            { key: "linuxDeb", type: ".deb", file: "Ozden.Learn_{version}_amd64.deb", size: "3.3 MB" },
-            { key: "linuxRpm", type: ".rpm", file: "Ozden.Learn-{version}-1.x86_64.rpm", size: "3.3 MB" },
+            { key: "linuxDeb", type: ".deb", file: "Ozden.Learn_{version}_amd64.deb", size: "3.5 MB" },
+            { key: "linuxRpm", type: ".rpm", file: "Ozden.Learn-{version}-1.x86_64.rpm", size: "3.5 MB" },
             { key: "linuxAppImage", type: "", file: "Ozden.Learn_{version}_amd64.AppImage", size: "82 MB" },
         ],
     },

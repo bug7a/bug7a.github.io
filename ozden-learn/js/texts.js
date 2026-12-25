@@ -56,7 +56,7 @@ const SITE_TEXTS = {
                 { icon: "eye", title: "You see it at once", text: "What you write is on your page a moment later. There is nothing to set up before the first line." },
                 { icon: "done", title: "It looks at your page", text: "A step is done when the page does what it should. Your names and your way may be your own." },
                 { icon: "lock", title: "It stays with you", text: "No account and no telemetry. What you write stays on your computer, in the browser too." },
-                { icon: "globe", title: "Nothing to install", text: "Start in your browser with one click. The desktop app is about 6 MB on a Mac and works without the internet." },
+                { icon: "globe", title: "Nothing to install", text: "Start in your browser with one click. The desktop app is about 7 MB on a Mac and works without the internet." },
             ],
         },
 
@@ -228,7 +228,7 @@ const SITE_TEXTS = {
                 { icon: "eye", title: "Hemen görürsün", text: "Yazdığın bir an sonra sayfandadır. İlk satırdan önce ayarlanacak bir şey yok." },
                 { icon: "done", title: "Sayfana bakar", text: "Sayfa istenen işi yapınca adım tamamdır. Verdiğin adlar ve izlediğin yol sana kalmış." },
                 { icon: "lock", title: "Sende kalır", text: "Hesap yok, telemetri yok. Yazdıkların, tarayıcı sürümünde de kendi bilgisayarında durur." },
-                { icon: "globe", title: "Kurulum gerekmez", text: "Tarayıcında tek tıkla başla. Masaüstü uygulaması Mac'te yaklaşık 6 MB'tır ve internetsiz çalışır." },
+                { icon: "globe", title: "Kurulum gerekmez", text: "Tarayıcında tek tıkla başla. Masaüstü uygulaması Mac'te yaklaşık 7 MB'tır ve internetsiz çalışır." },
             ],
         },
 
