@@ -37,6 +37,7 @@ function createWorkplace(root, { code, source, drawLeft, drawUnder, stepToCheck 
         change(newCode) {
             place.code = newCode;
             typedAt = Date.now();
+            cancelStop?.();
             place.stop = null;
             on.change();
             leaveExample();
@@ -157,8 +158,9 @@ function createWorkplace(root, { code, source, drawLeft, drawUnder, stepToCheck 
 
     // *** UNDER THE PAGE
     function refreshUnder() {
+        const { stop } = place;     // WHY: while the person writes there is none, and the words of the last one are still there
         if (place.example) resultColumn.showUnder(() => drawExampleUnder(place.example, () => leaveExample({ runs: true })));
-        else if (place.stop) resultColumn.showUnder(() => drawStopUnder(place.stop, { goToLine: () => codeColumn.goToLine(place.stop.line), again: run }));
+        else if (stop) resultColumn.showUnder(() => drawStopUnder(stop, { goToLine: () => codeColumn.goToLine(stop.line), again: run }));
         else resultColumn.showUnder(drawUnder);
     }
 
@@ -197,7 +199,8 @@ function createWorkplace(root, { code, source, drawLeft, drawUnder, stepToCheck 
 
 // What a stop of the code says: { line, name, text, detail, tone, title, advice }
 function stopOf(message, code) {
-    if (message.ozdenLearn === "broken") return { line: 0, tone: "danger", title: tx("The app could not look at the page"), advice: message.text };
+    if (message.ozdenLearn === "broken") return { line: 0, tone: "danger", title: tx("The app could not look at the page"), 
+        advice: message.isFileMissing ? tx("A file of the app did not come. Look at your internet connection, then run it again.") : message.text };
     if (message.ozdenLearn === "loop") {
         const { text, detail } = Mistakes.explainLoop(message);
         return { line: message.line, name: "", text, detail, tone: "amber", title: tx("The code was stopped at line {line}", { line: message.line }),
@@ -232,7 +235,7 @@ function drawUnderParts({ words, left = () => {}, right = () => null, note = nul
 function drawStopUnder(stop, { goToLine, again }) {
     return drawUnderParts({
         words() {
-            word(stop.title, { ...reading(15, 20), fontFamily: FONT.bold, textColor: colors[stop.tone] });
+            heading(stop.title, { ...reading(15, 20), textColor: colors[stop.tone] });
             sentence(stop.advice);
         },
         left: () => { if (stop.line) button("Go to the line", goToLine); },
@@ -243,7 +246,7 @@ function drawStopUnder(stop, { goToLine, again }) {
 function drawExampleUnder(name, close) {
     return drawUnderParts({
         words() {
-            word(tx("The example of {word}", { word: name }), { ...reading(15, 20), fontFamily: FONT.bold });
+            heading(tx("The example of {word}", { word: name }), reading(15, 20));
             sentence(tx("Your own code waits as it is."));
         },
         right: () => button("Back to my page", close, { icon: "back" }),

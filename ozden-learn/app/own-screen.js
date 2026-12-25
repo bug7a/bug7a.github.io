@@ -130,11 +130,12 @@ function drawOwnScreen(root, id) {
         return drawUnderParts({
             gap: 0,
             words() {
-                list = drawObjectsList({ size: OWN_PAGE, on: {
+                list = drawObjectsList({ size: OWN_PAGE, room: resultColumn.under.width, on: {
                     over: showRow,
                     open: row => codeColumn.goToLine(row.line),
                 } });
                 list.hasObjects = rows.length > 0;
+                list.room = resultColumn.under.width;
                 list.show(rows);
             },
             note: savedName || saveFault ? drawSavedNote : null,
@@ -173,13 +174,16 @@ function drawOwnScreen(root, id) {
         }
     }
 
+    // The list takes the sizes of its texts from its room
+    root.onPageResize(() => { if (list && list.room !== resultColumn.under.width) place.refreshUnder(); });
     leftColumn.showName(Progress.ownOf(id).name);
     refreshPieces();
     place.refreshUnder();
     if (place.code === EMPTY_PAGE) codeColumn.placeCaret(...EMPTY_PAGE_CARET);
     else codeColumn.placeCaret(1, 1);
     place.run();
-    root.own = { codeColumn, piecesColumn: leftColumn, resultColumn, rows: () => rows, over: showRow };
+    // WHY not `own`: every object of basic.js has a function with that name
+    root.ownProject = { codeColumn, piecesColumn: leftColumn, resultColumn, rows: () => rows, over: showRow };
 }
 
 // A project shows this picture of the person

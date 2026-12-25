@@ -16,7 +16,8 @@ function drawLessonScreen(root, key) {
     const say = inLanguage;
     const ownStep = lesson.steps.length;
     const saved = Progress.projectOf(key) || { step: 0, done: 0, code: lesson.steps[0].opening(say), hints: 0 };
-    let { step, done, hints } = saved;
+    let { done, hints } = saved;
+    let step = basic.clamp(saved.step, 0, ownStep);     // WHY: a lesson may have had more steps when it was kept
     let opened = step;          // the step whose text is open: one that is done can be read again
     let results = [];
     let cancelDragCheck = null;
@@ -104,8 +105,15 @@ function drawLessonScreen(root, key) {
     }
 
     function showSolution() {
-        solution = CodeMerge.merge(stepNow().opening(say), place.code, stepNow().solution(say));
+        const whole = stepNow().solution(say);
+        solution = CodeMerge.merge(stepNow().opening(say), place.code, whole);
         codeColumn.showSolution(solution, CodeMerge.newLines(place.code, solution));
+        // WHY: a learner may have written the page in a way the lines of the lesson do not fit into; nobody stays at a step
+        place.runner.tryOut({ code: solution, stepIndex: step, onWrong() {
+            if (!codeColumn.solution) return;
+            solution = whole;
+            codeColumn.showSolution(whole, CodeMerge.newLines(place.code, whole), tx("This is the whole code of the lesson: with yours it did not work. Undo brings yours back."));
+        } });
     }
 
     function answerSolution(isTaken) {

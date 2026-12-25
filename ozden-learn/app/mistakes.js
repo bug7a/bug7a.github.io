@@ -14,13 +14,19 @@ const Mistakes = (function () {
     const FARTHEST = 2;         // letters that may differ in a name that was meant
     // The names a beginner uses that are not in the code itself
     const KNOWN_NAMES = ["page", "basic", "random", "Box", "Button", "Icon", "Input", "Label", "HGroup", "VGroup", "startBox", "endBox", "endGroup", "println", "setLoopTimer"];
+    // The names of the browser that no `let` outside of a function can take
+    const NAMES_OF_BROWSER = ["top", "window", "document", "location"];
+    // for (let i = 0, i < 5, i++)
+    const FOR_WITH_COMMAS = /\bfor\s*\([^;)]*\)/;
 
-    // Chrome and WebView2 say it in the first way, WebKit (macOS, Linux) in the second
-    const UNKNOWN_NAME = [/(?:ReferenceError: )?([\w$]+) is not defined/, /Can't find variable: ([\w$]+)/];
-    const NOT_A_FUNCTION = [/([\w$.]+) is not a function/];
-    const OF_NOTHING = [/Cannot (?:read|set) propert(?:y|ies) of (?:undefined|null)/, /(?:undefined|null) is not an object/];
-    const NO_CHANGE = [/Assignment to constant variable/, /Attempted to assign to readonly property/];
-    const TWICE = [/Identifier '([\w$]+)' has already been declared/, /Can't create duplicate variable[^']*'([\w$]+)'/, /Cannot declare a \w+ variable twice: '([\w$]+)'/];
+    // Chrome and WebView2 say it in the first way, WebKit (macOS, Linux) in the second, Firefox in the last
+    // WHY \p{L}: a name may have the letters of every language
+    const UNKNOWN_NAME = [/([\p{L}\p{M}\p{N}_$]+) is not defined/u, /Can't find variable: ([\p{L}\p{M}\p{N}_$]+)/u];
+    const NOT_A_FUNCTION = [/([\p{L}\p{M}\p{N}_$.]+) is not a function/u];
+    const OF_NOTHING = [/Cannot (?:read|set) propert(?:y|ies) of (?:undefined|null)/, /(?:undefined|null) is not an object/, /before initialization/, /can't access property/, / is (?:undefined|null)$/];
+    const NO_CHANGE = [/Assignment to constant variable/, /Attempted to assign to readonly property/, /invalid assignment to const/];
+    const TWICE = [/Identifier '([\p{L}\p{M}\p{N}_$]+)' has already been declared/u, /Can't create duplicate variable[^']*'([\p{L}\p{M}\p{N}_$]+)'/u,
+        /Cannot declare a \w+ variable twice: '([\p{L}\p{M}\p{N}_$]+)'/u, /redeclaration of (?:non-configurable global property|\w+) ([\p{L}\p{M}\p{N}_$]+)/u];
     const SYNTAX = [/SyntaxError/];
 
     const matchOf = (text, patterns) => patterns.map(pattern => text.match(pattern)).find(Boolean);
@@ -32,7 +38,7 @@ const Mistakes = (function () {
         const noFunction = matchOf(text, NOT_A_FUNCTION);
         if (noFunction) return explainFunction(noFunction[1], line);
         const twice = matchOf(text, TWICE);
-        if (twice) return { text: tx("The name `{name}` is given twice. One `let` or `const` is enough.", { name: twice[1] }), name: twice[1], line };
+        if (twice) return explainTwice(twice[1], code, line);
         if (matchOf(text, OF_NOTHING)) return { text: tx("Something in this line is not there yet when it is used."), name: "", line };
         if (matchOf(text, NO_CHANGE)) return { text: tx("A `const` keeps its first value. A name that changes needs `let`."), name: "", line };
         if (matchOf(text, SYNTAX)) return explainSigns(text, code, line);
@@ -40,10 +46,32 @@ const Mistakes = (function () {
     }
 
     function explainName(name, code, line) {
+        // WHY: basic.js makes the page when the file has been read, right before start()
+        if (name === "page") return { text: tx("`page` is there only when `start` runs. Write this line inside `start`, between its `{` and `}`."), name, line };
         const meant = nearestName(name, code);
         const text = meant ? tx("There is nothing with the name `{name}`. Is it `{meant}`?", { name, meant })
             : tx("There is nothing with the name `{name}`. A text needs quotes, a name of your own needs `let`.", { name });
         return { text, name, line };
+    }
+
+    // WHY not always "twice": the browser says the same of a name it has itself, and of a `for` with commas
+    function explainTwice(name, code, line) {
+        const places = NAMES_OF_BROWSER.includes(name) ? placesOutsideFunctions(name, code) : [];
+        // WHY the line from the code: Chrome says the first one, wherever the name is
+        if (places.length === 1) return { text: tx("The browser uses the name `{name}` itself. Give yours another name.", { name }), name, line: CodeTokens.positionOf(code, places[0].at).line };
+        if (FOR_WITH_COMMAS.test(code.split("\n")[line - 1])) return { text: tx("The three parts of a `for` need `;` between them, not a comma."), name: "", line };
+        return { text: tx("The name `{name}` is given twice. One `let` or `const` is enough.", { name }), name, line };
+    }
+
+    // Where the name is given with a word like `let`, not between brackets
+    function placesOutsideFunctions(name, code) {
+        const tokens = CodeTokens.of(code);
+        let depth = 0;
+        return tokens.filter(({ text }, index) => {
+            if ("([{".includes(text)) depth++;
+            if (")]}".includes(text)) depth--;
+            return !depth && text === name && ["let", "const", "var"].includes(CodeTokens.textBefore(tokens, index));
+        });
     }
 
     function explainFunction(called, line) {
@@ -73,8 +101,8 @@ const Mistakes = (function () {
     const signAt = (code, token) => ({ text: token.text, line: CodeTokens.positionOf(code, token.at).line });
 
     function nearestName(name, code) {
-        const names = CodeTokens.of(code).filter(CodeTokens.isName).map(token => token.text).filter(text => text !== name);
-        const distances = [...new Set([...names, ...KNOWN_NAMES])].map(text => ({ text, distance: distanceOf(name.toLowerCase(), text.toLowerCase()) }));
+        const names = CodeTokens.of(code).filter(CodeTokens.isName).map(token => token.text);
+        const distances = [...new Set([...names, ...KNOWN_NAMES])].filter(text => text !== name).map(text => ({ text, distance: distanceOf(name.toLowerCase(), text.toLowerCase()) }));
         distances.sort((one, other) => one.distance - other.distance);
         const most = Math.min(FARTHEST, Math.floor(name.length / 3));
         return distances[0]?.distance <= most ? distances[0].text : "";

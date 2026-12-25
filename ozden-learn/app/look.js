@@ -51,6 +51,7 @@ function useLook() {
     page.color = colors.ground;
     document.documentElement.lang = Progress.get("language");
     Backend.ground(colors.ground);
+    Backend.theme(theme);
     Backend.language(Progress.get("language"));
 }
 
@@ -97,6 +98,11 @@ function sign(name, color, size = 16, place = {}) {
 function word(value, props = {}) {
     return Label({ plainText: value, width: "auto", height: "auto", fontSize: 13, lineHeight: "18px", fontFamily: FONT.normal, textColor: colors.text, shrink: 0,
         css: { whiteSpace: "pre" }, ...props });
+}
+
+// A title as wide as its box: a long one goes on in a second line
+function heading(value, props = {}) {
+    return word(value, { width: "100%", fontFamily: FONT.bold, css: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" }, ...props });
 }
 
 // A sentence as wide as its box, its `code` in a soft plate. A word the handbook knows opens it there.
@@ -186,15 +192,16 @@ function iconButton(icon, name, onClick, params = {}) {
 // A part of a title bar that moves the window; a second press makes it large or gives its size back
 const DOUBLE_PRESS = 400;       // ms
 const TITLE_DRAG_START = 4;     // px
+const HAS_OWN_PRESS = 'button, input, [role="button"], [role="tab"], [role="link"]';
 function dragsWindow(box) {
-    let pressedAt = 0;
+    let pressedAt = -Infinity;     // WHY not 0: the first press of a page that has just opened would be the second one
     let start = null;
     box.clickable = 1;
     box.on("mousedown", (self, event) => {
-        if (event.button !== 0 || event.target.closest('button, [role="button"]')) return;
+        if (event.button !== 0 || event.target.closest(HAS_OWN_PRESS)) return;
         // WHY a time of its own: the system takes the release of the first press for the drag, so no dblclick comes
         if (event.timeStamp - pressedAt < DOUBLE_PRESS) {
-            pressedAt = 0;
+            pressedAt = -Infinity;
             start = null;
             Backend.windowControl("maximize");
             return;
