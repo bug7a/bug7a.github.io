@@ -143,7 +143,7 @@ Sections.hero = function (params = {}) {
             HGroup({ clipContent: 0, width: L.content, height: "auto", gap: 12, align: "center center", wrap: 1, css: { marginTop: "8px" } });
                 if (CONFIG.steamDemoURL) SITE.steamDemoButton();
                 else SITE.steamButton();
-                if (CONFIG.demoURL) SITE.browserDemoButton({ kind: "glass" });
+                if (CONFIG.demoURL && !SITE.isTouchOnly()) SITE.browserDemoButton({ kind: "glass" });
                 SITE.button({ kind: "glass", icon: "play", text: T.heroVideoButton, onClick: function () { params.onNavClick("video"); } });
             endGroup();
 

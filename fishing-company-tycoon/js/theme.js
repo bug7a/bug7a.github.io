@@ -189,6 +189,12 @@ SITE.steamDemoButton = function (params = {}) {
     return SITE.steamButton(Object.assign({ text: SITE.T.steamDemoButton, url: CONFIG.steamDemoURL }, params));
 };
 
+// A phone or a tablet: only a finger, no mouse. WHY: the game in the browser needs a keyboard and a mouse. Not the width of
+// the page: a narrow window on a computer can play it.
+SITE.isTouchOnly = function () {
+    return window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+};
+
 // The demo in the browser (CONFIG.demoURL). Beside the Steam demo it says only that it runs in the browser.
 SITE.browserDemoButton = function (params = {}) {
     const text = CONFIG.steamDemoURL ? SITE.T.browserDemoButton : SITE.T.demoButton;
