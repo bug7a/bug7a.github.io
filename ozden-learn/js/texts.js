@@ -206,13 +206,13 @@ const SITE_TEXTS = {
     },
 
     tr: {
-        pageTitle: "Ozden Learn – küçük projeler yaparak kod yazmayı öğren",
-        metaDescription: "Tarayıcında ücretsiz kod yazmayı öğren: Merhaba dünya'dan yılan oyununa on altı küçük proje, yaptığın sayfa kodunun yanında çalışır. Hiç kod yazmamış olanlar için. Hesap ve kurulum gerekmez. Türkçe ve İngilizce.",
+        pageTitle: "Ozden Learn – küçük projelerle sıfırdan yazılım öğren",
+        metaDescription: "Sıfırdan yazılım öğren: hiç kod yazmamış olanlar için ücretsiz Türkçe dersler. Merhaba dünya'dan yılan oyununa on altı küçük proje, tarayıcında. Hesap gerekmez.",
         nav: { projects: "Projeler", own: "Kendi projen", download: "İndir", downloadBefore: "Nerede çalışır", source: "GitHub", sourceHint: "GitHub'da kaynak kod", language: "Dil", menu: "Bölümler" },
 
         hero: {
             title: "İlk kodunu yaz, çalıştığını gör",
-            text: "Hiç kod yazmamış olanlar için ücretsiz dersler. Merhaba diyen bir düğmeden yılan oyununa on altı küçük proje yaparsın; sen yazarken sayfan kodunun yanında çalışır.",
+            text: "Hiç kod yazmamış olanlar için ücretsiz yazılım dersleri. Merhaba diyen bir düğmeden yılan oyununa on altı küçük proje yaparsın; sen yazarken sayfan kodunun yanında çalışır.",
             start: "Tarayıcıda başla",
             narrow: "Dersler daha geniş bir ekran ister: bu sayfayı bir bilgisayarda ya da tablette aç.",
             downloadFor: "{system} için indir",
