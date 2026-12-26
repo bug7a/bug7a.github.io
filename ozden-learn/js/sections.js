@@ -13,6 +13,7 @@ drawing) are plain basic.js objects.
   nowhere and nothing is sent. The tabs over it open it at a scene (?scene=, app/scenes.js), the round buttons beside
   them give the page and the demo another theme: the demo goes on where it is. It waits for a click before it takes the
   mouse and the wheel, so the page scrolls over it. On a narrow window it is a picture of the app, made smaller.
+- THE LIVING CARDS around the first words of the hero, and the warm ground behind them: live-cards.js.
 - THE PROJECTS: their drawings are images/projects/<key>.svg, made by tools/make-drawings.js from the ones of the app.
 
 Started Date: December 2026
@@ -96,7 +97,9 @@ Site.createHero = function () {
 
         endGroup();
 
-        Site.createWhy();
+        Site.createLiveCards();
+        const why = Site.createWhy();
+        Site.createHeroGround(Site.sections.top, why);
         Site.demo = Site.createDemo();
 
     Site.endSection();
